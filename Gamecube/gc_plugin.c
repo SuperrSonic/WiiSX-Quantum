@@ -916,6 +916,9 @@ static int vsync_usec_time;
 /* called on every vsync */
 void pl_frame_limit(void)
 {
+	VIDEO_WaitVSync();
+	return;
+
 	static struct timeval tv_old, tv_expect;
 	static int vsync_cnt_prev, drc_active_vsyncs;
 	struct timeval now;
