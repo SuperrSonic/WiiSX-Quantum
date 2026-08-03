@@ -1,2 +1,3 @@
-# WiiSX-Quantum
-A curious version of WiiSX
+# WiiSX Quantum
+
+Experience WiiSX in a different way.

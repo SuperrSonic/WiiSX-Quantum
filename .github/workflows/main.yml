@@ -1,0 +1,61 @@
+name: build
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    name: Build CubeSX/WiiSX
+    runs-on: ubuntu-latest
+    container: ghcr.io/extremscorner/libogc2:latest
+
+    steps:
+    - name: Checkout pcsxgc
+      uses: actions/checkout@master
+      with:
+        path: pcsxgc
+
+    - name: add ppc gcc to PATH environment variable
+      uses: myci-actions/export-env-var@1
+      with:
+        name: PATH
+        value: $PATH:/opt/devkitpro/devkitPPC/bin
+
+    - name: Export CFLAGS
+      uses: myci-actions/export-env-var@1
+      with:
+        name: CFLAGS
+        value: -O3 -fipa-pta -flto -DNDEBUG
+
+    - name: Export CXXFLAGS
+      uses: myci-actions/export-env-var@1
+      with:
+        name: CXXFLAGS
+        value: -O3 -fipa-pta -flto -DNDEBUG
+
+    - name: Copy release files
+      run: |
+        cp -r Gamecube/release release
+        cp -r Gamecube/release release_unai
+      working-directory: pcsxgc
+
+    - name: Build WiiSX (peops gfx)
+      run: |
+        mkdir build_wii
+        cmake -B build_wii -DCMAKE_BUILD_TYPE=None -DWIISX_TARGET=NintendoWii -DGPU_PLUGIN=Peops
+        cmake --build build_wii
+        mv build_wii/WiiSX.dol release/apps/wiiSX/boot.dol
+      working-directory: pcsxgc
+      
+    - name: Build WiiSX (unai gpu)
+      run: |
+        mkdir build_wii_unai
+        cmake -B build_wii_unai -DCMAKE_BUILD_TYPE=None -DWIISX_TARGET=NintendoWii -DGPU_PLUGIN=Unai
+        cmake --build build_wii_unai
+        mv build_wii_unai/ release_unai/cmake/
+      working-directory: pcsxgc
+        
+    - name: Upload soft (Unai) CubeSX/WiiSX
+      uses: actions/upload-artifact@main
+      with:
+        name: WiiSX_Unai
+        path: pcsxgc/release_unai
