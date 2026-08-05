@@ -40,10 +40,6 @@
 
 #include <ogc/machine/processor.h>
 
-
-uint32_t retraceCount;
-static uint32_t referenceRetraceCount;
-
 void OnFile_Exit(){}
 
 unsigned long gpuDisp;
@@ -531,11 +527,6 @@ static void gc_vout_vsync(unsigned int)
 
 		VIDEO_SetNextFramebuffer(xfb[FB_FRONT]);
 		VIDEO_Flush();
-		
-		u32 level = 0;
-		_CPU_ISR_Disable(level);
-		++referenceRetraceCount;
-		_CPU_ISR_Restore(level);
 	}
 }
 
@@ -925,21 +916,7 @@ static int vsync_usec_time;
 /* called on every vsync */
 void pl_frame_limit(void)
 {
-	// Forcing works for Cotton but makes other games too slow
-	//VIDEO_WaitVSync();
-	
-	u32 level = 0;
-	_CPU_ISR_Disable(level);
-	if (referenceRetraceCount > retraceCount) {
-		if (1) {
-			VIDEO_WaitVSync();
-		}
-		referenceRetraceCount = retraceCount;
-	} else if (1 && referenceRetraceCount < retraceCount - 1) {
-		referenceRetraceCount = retraceCount - 1;
-	}
-	_CPU_ISR_Restore(level);
-	
+	VIDEO_WaitVSync();
 	return;
 
 	static struct timeval tv_old, tv_expect;
@@ -991,8 +968,8 @@ void pl_frame_limit(void)
 	if (frameLimit == FRAMELIMIT_AUTO && diff > frame_interval) {
 		if (vsync_enable)
 			VIDEO_WaitVSync();
-		else
-			usleep(diff - frame_interval);
+		//else
+			//usleep(diff - frame_interval);
 	}
 
 	if (gc_rearmed_cbs.frameskip) {
@@ -1019,12 +996,6 @@ void pl_timing_prepare(int is_pal_)
 		(100000*100 / (unsigned long)(gc_rearmed_cbs.gpu_peops.fFrameRateHz*100));
 
 	vsync_enable = !is_pal && frameLimit == FRAMELIMIT_AUTO;
-	
-	u32 level = 0;
-	VIDEO_WaitVSync();
-	_CPU_ISR_Disable(level);
-	referenceRetraceCount = retraceCount;
-	_CPU_ISR_Restore(level);
 }
 
 void plugin_call_rearmed_cbs(void)
