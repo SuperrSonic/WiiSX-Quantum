@@ -931,11 +931,11 @@ void pl_frame_limit(void)
 	u32 level = 0;
 	_CPU_ISR_Disable(level);
 	if (referenceRetraceCount > retraceCount) {
-		if (frameLimit == FRAMELIMIT_AUTO) {
+		if (1) {
 			VIDEO_WaitVSync();
 		}
 		referenceRetraceCount = retraceCount;
-	} else if (frameLimit == FRAMELIMIT_AUTO && referenceRetraceCount < retraceCount - 1) {
+	} else if (1 && referenceRetraceCount < retraceCount - 1) {
 		referenceRetraceCount = retraceCount - 1;
 	}
 	_CPU_ISR_Restore(level);
