@@ -362,7 +362,7 @@ void ScanPADSandReset(u32 dummy)
 	// attempt to auto vsync
 	u32 level = 0;
 	_CPU_ISR_Disable(level);
-	retraceCount = count;
+	retraceCount = dummy;
 	_CPU_ISR_Restore(level);
 }
 
