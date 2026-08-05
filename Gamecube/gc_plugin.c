@@ -1019,6 +1019,12 @@ void pl_timing_prepare(int is_pal_)
 		(100000*100 / (unsigned long)(gc_rearmed_cbs.gpu_peops.fFrameRateHz*100));
 
 	vsync_enable = !is_pal && frameLimit == FRAMELIMIT_AUTO;
+	
+	u32 level = 0;
+	VIDEO_WaitVSync();
+	_CPU_ISR_Disable(level);
+	referenceRetraceCount = retraceCount;
+	_CPU_ISR_Restore(level);
 }
 
 void plugin_call_rearmed_cbs(void)
