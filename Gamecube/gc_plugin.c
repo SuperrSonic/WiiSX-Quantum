@@ -910,75 +910,61 @@ static int is_pal, frame_interval, frame_interval1024;
 static int vsync_usec_time;
 #define MAX_LAG_FRAMES 3
 
-#define tvdiff(tv, tv_old) \
-	((tv.tv_sec - tv_old.tv_sec) * 1000000 + tv.tv_usec - tv_old.tv_usec)
-
-/* called on every vsync */
+/* called on every vsync / frame end */
 void pl_frame_limit(void)
 {
-	VIDEO_WaitVSync();
-	return;
-
-	static struct timeval tv_old, tv_expect;
-	static int vsync_cnt_prev, drc_active_vsyncs;
+	static int last_hw_vsyncs = 0;
+	static struct timeval tv_old;
 	struct timeval now;
-	int diff, usadj;
+	int diff;
 
 	if (g_emu_resetting)
 		return;
 
-	vsync_cnt++;
-	gettimeofday(&now, 0);
+	// 1. Synchronize to the Wii hardware video beam
+	if (frameLimit == FRAMELIMIT_AUTO && vsync_enable) {
+		// Fetch current hardware vertical blank count
+		int current_hw_vsyncs = VIDEO_GetNextField();
+		
+		// If the emulator logic finished faster than 1 hardware frame, block here
+		if (current_hw_vsyncs == last_hw_vsyncs) {
+			VIDEO_WaitVSync();
+			current_hw_vsyncs = VIDEO_GetNextField();
+		}
+		last_hw_vsyncs = current_hw_vsyncs;
+	}
 
+	// 2. Track internal emulator vsync metrics
+	vsync_cnt++;
+
+	// 3. FPS counter logic (Keep wall-clock ONLY for UI/OSD text updates)
+	gettimeofday(&now, 0);
 	if (now.tv_sec != tv_old.tv_sec) {
-		diff = tvdiff(now, tv_old);
+		diff = ((now.tv_sec - tv_old.tv_sec) * 1000000) + now.tv_usec - tv_old.tv_usec;
 		gc_rearmed_cbs.vsps_cur = 0.0f;
-		if (0 < diff && diff < 2000000)
-			gc_rearmed_cbs.vsps_cur = 1000000.0f * (vsync_cnt - vsync_cnt_prev) / diff;
-		vsync_cnt_prev = vsync_cnt;
+		if (0 < diff && diff < 2000000) {
+			gc_rearmed_cbs.vsps_cur = 1000000.0f * vsync_cnt / diff;
+		}
+		vsync_cnt = 0; // Reset counter for the next second pass
 
 		gc_rearmed_cbs.flips_per_sec = gc_rearmed_cbs.flip_cnt;
 		sprintf(fpsInfo, "FPS %.2f", gc_rearmed_cbs.vsps_cur);
-
 		gc_rearmed_cbs.flip_cnt = 0;
-
 		tv_old = now;
-		//new_dynarec_print_stats();
 	}
 
-	// tv_expect uses usec*1024 units instead of usecs for better accuracy
-	tv_expect.tv_usec += frame_interval1024;
-	if (tv_expect.tv_usec >= (1000000 << 10)) {
-		tv_expect.tv_usec -= (1000000 << 10);
-		tv_expect.tv_sec++;
-	}
-	diff = (tv_expect.tv_sec - now.tv_sec) * 1000000 + (tv_expect.tv_usec >> 10) - now.tv_usec;
-
-	if (diff > MAX_LAG_FRAMES * frame_interval || diff < -MAX_LAG_FRAMES * frame_interval) {
-		//printf("pl_frame_limit reset, diff=%d, iv %d\n", diff, frame_interval);
-		tv_expect = now;
-		diff = 0;
-		// try to align with vsync
-		usadj = vsync_usec_time;
-		while (usadj < tv_expect.tv_usec - frame_interval)
-			usadj += frame_interval;
-		tv_expect.tv_usec = usadj << 10;
-	}
-
-	if (frameLimit == FRAMELIMIT_AUTO && diff > frame_interval) {
-		if (vsync_enable)
-			VIDEO_WaitVSync();
-		//else
-			//usleep(diff - frame_interval);
-	}
-
+	// 4. Clean Frameskip Management
 	if (gc_rearmed_cbs.frameskip) {
-		if (diff < -frame_interval)
+		// If hardware video frame advanced past expectation, we are lagging
+		int lag = VIDEO_GetNextField() - last_hw_vsyncs;
+		if (lag > 1) {
 			gc_rearmed_cbs.fskip_advice = 1;
-		else if (diff >= 0)
+		} else {
 			gc_rearmed_cbs.fskip_advice = 0;
+		}
 	}
 }
+
 
 void pl_timing_prepare(int is_pal_)
 {
