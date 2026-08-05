@@ -350,12 +350,20 @@ void loadSettings(int argc, char *argv[])
 	spu_config.iUseReverb = reverb;
 }
 
+extern uint32_t retraceCount;
+
 void ScanPADSandReset(u32 dummy) 
 {
 //	PAD_ScanPads();
 	padNeedScan = wpadNeedScan = 1;
 	if(!((*(u32*)0xCC003000)>>16))
 	stop = 1;
+	
+	// attempt to auto vsync
+	u32 level = 0;
+	_CPU_ISR_Disable(level);
+	retraceCount = count;
+	_CPU_ISR_Restore(level);
 }
 
 #ifdef HW_RVL

@@ -40,6 +40,10 @@
 
 #include <ogc/machine/processor.h>
 
+
+uint32_t retraceCount;
+static uint32_t referenceRetraceCount;
+
 void OnFile_Exit(){}
 
 unsigned long gpuDisp;
@@ -527,6 +531,11 @@ static void gc_vout_vsync(unsigned int)
 
 		VIDEO_SetNextFramebuffer(xfb[FB_FRONT]);
 		VIDEO_Flush();
+		
+		u32 level = 0;
+		_CPU_ISR_Disable(level);
+		++referenceRetraceCount;
+		_CPU_ISR_Restore(level);
 	}
 }
 
@@ -916,7 +925,21 @@ static int vsync_usec_time;
 /* called on every vsync */
 void pl_frame_limit(void)
 {
-	VIDEO_WaitVSync();
+	// Forcing works for Cotton but makes other games too slow
+	//VIDEO_WaitVSync();
+	
+	u32 level = 0;
+	_CPU_ISR_Disable(level);
+	if (referenceRetraceCount > retraceCount) {
+		if (frameLimit == FRAMELIMIT_AUTO) {
+			VIDEO_WaitVSync();
+		}
+		referenceRetraceCount = retraceCount;
+	} else if (frameLimit == FRAMELIMIT_AUTO && referenceRetraceCount < retraceCount - 1) {
+		referenceRetraceCount = retraceCount - 1;
+	}
+	_CPU_ISR_Restore(level);
+	
 	return;
 
 	static struct timeval tv_old, tv_expect;
