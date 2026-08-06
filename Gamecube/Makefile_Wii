@@ -42,7 +42,7 @@ LDFLAGS	=	-g $(MACHDEP) $(CFLAGS) -mrvl -Wl,-Map,$(notdir $@).map
 #---------------------------------------------------------------------------------
 # any extra libraries we wish to link with the project
 #---------------------------------------------------------------------------------
-LIBS	:=	-laesnd -lz -lm -lfat -logc -lwiiuse -lbte -llightrec -llightning
+LIBS	:=	-laesnd -ldi -lz -lm -lfat -logc -lwiiuse -lbte -liso9660 -llightrec -llightning -ltinysmb
 
 #---------------------------------------------------------------------------------
 # list of directories containing libraries, this must be the top level containing
