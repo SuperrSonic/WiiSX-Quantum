@@ -908,7 +908,7 @@ extern int g_emu_resetting;
 static int vsync_cnt;
 static int is_pal, frame_interval, frame_interval1024;
 static int vsync_usec_time;
-#define MAX_LAG_FRAMES 3
+//#define MAX_LAG_FRAMES 3
 
 /* called on every vsync / frame end */
 void pl_frame_limit(void)
