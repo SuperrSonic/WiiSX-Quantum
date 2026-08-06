@@ -361,8 +361,12 @@ void ScanPADSandReset(u32 dummy)
 #ifdef HW_RVL
 void ShutdownWii() 
 {
-	shutdown = 1;
+//	shutdown = 1;
 	stop = 1;
+	
+	// Update message board time
+	//Playlog_Exit();
+	SYS_ResetSystem(SYS_RETURNTOMENU,0,0);
 }
 #endif
 
