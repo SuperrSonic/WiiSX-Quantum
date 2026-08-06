@@ -56,8 +56,8 @@ void Input::refreshInput()
 	PAD_Read(gcPad);
 	PAD_Clamp(gcPad);
 #ifdef HW_RVL
-//	if(wpadNeedScan){ WPAD_ScanPads(); wpadNeedScan = 0; }
-	WPAD_ScanPads();
+	if(wpadNeedScan){ WPAD_ScanPads(); wpadNeedScan = 0; }
+//	WPAD_ScanPads();
 	wiiPad = WPAD_Data(0);
 #endif
 }
