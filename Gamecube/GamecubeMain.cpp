@@ -384,15 +384,15 @@ int main(int argc, char *argv[])
 #ifdef HW_RVL
 	L2Enhance();
 	VM_Init(1024*1024, 256*1024); // whatever for now, we're not really using this for anything other than mmap on Wii.
-	DI_UseCache(false);
-	if (!__di_check_ahbprot()) {
-		s32 preferred = IOS_GetPreferredVersion();
-		if (preferred == 58 || preferred == 61)
-			IOS_ReloadIOS(preferred);
-		else DI_LoadDVDX(true);
-	}
+//	DI_UseCache(false);
+//	if (!__di_check_ahbprot()) {
+//		s32 preferred = IOS_GetPreferredVersion();
+//		if (preferred == 58 || preferred == 61)
+//			IOS_ReloadIOS(preferred);
+	//	else DI_LoadDVDX(true);
+//	}
 	
-	DI_Init();    // first
+//	DI_Init();    // first
 #else
 	VM_Init(ARAM_SIZE, MRAM_BACKING);		// Setup Virtual Memory with the entire ARAM
 #endif
