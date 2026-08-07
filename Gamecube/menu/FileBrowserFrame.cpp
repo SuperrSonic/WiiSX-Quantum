@@ -583,9 +583,9 @@ void fileBrowserFrame_AutoBootFile()
 	
 	//try to fix autoboot
 	SysInit ();
-	CheckCdrom();
+	//CheckCdrom();
 	SysReset();
-	LoadCdrom();
+	//LoadCdrom();
 	
 	Func_PlayGame();
 	return;
