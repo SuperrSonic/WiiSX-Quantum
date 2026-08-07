@@ -35,30 +35,12 @@ Input::Input()
 	PAD_Init();
 #ifdef HW_RVL
 	CONF_Init();
-	
-	WPAD_Shutdown();
 	WPAD_Init();
 	WPAD_SetIdleTimeout(120);
 	WPAD_SetVRes(WPAD_CHAN_ALL, 640, 480);
 	WPAD_SetDataFormat(WPAD_CHAN_ALL, WPAD_FMT_BTNS_ACC_IR); 
 	WPAD_SetPowerButtonCallback((WPADShutdownCallback)ShutdownWii);
 	SYS_SetPowerCallback(ShutdownWii);
-	
-	s32 status = -1;
-while(status != WPAD_ERR_NONE) {
-    // Crucial: You MUST scan pads inside this loop to process the incoming Bluetooth handshake
-    WPAD_ScanPads();
-    
-    // Check if Player 1 has successfully established a data stream
-    status = WPAD_GetStatus();
-    
-    // Feed the Wii video engine so the console doesn't freeze/hang
-    VIDEO_WaitVSync();
-	
-	if(stop == 1)
-		break;
-}
-
 #endif
 //	VIDEO_SetPostRetraceCallback (PAD_ScanPads);
 }
