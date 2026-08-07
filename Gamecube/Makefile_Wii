@@ -28,7 +28,7 @@ INCLUDES	:=
 #---------------------------------------------------------------------------------
 LTO			 = -flto # Uncomment to use link-time optimization
 
-CFLAGS	= -fipa-pta -g -O3 $(LTO) -Wall $(MACHDEP) $(INCLUDE) -Wno-stringop-truncation -Wno-strict-aliasing -Wno-misleading-indentation \
+CFLAGS	= -fipa-pta -g -O2 $(LTO) -Wall $(MACHDEP) $(INCLUDE) -Wno-stringop-truncation -Wno-strict-aliasing -Wno-misleading-indentation \
 		  -DWII -DHW_RVL -D__ppc__ -DNO_SOCKET -DHAVE_AESND \
 		  -D__GX__ -D_SDL -DRELEASE
 		  #-DSHOW_DEBUG -DPRINTGECKO #-DPROFILE #-DDEBUGON
@@ -42,7 +42,7 @@ LDFLAGS	=	-g $(MACHDEP) $(CFLAGS) -mrvl -Wl,-Map,$(notdir $@).map
 #---------------------------------------------------------------------------------
 # any extra libraries we wish to link with the project
 #---------------------------------------------------------------------------------
-LIBS	:=	-laesnd -ldi -lz -lm -lfat -logc -ldb -lwiiuse -lbte -liso9660 -llightrec -llightning -ltinysmb
+LIBS	:=	-laesnd -lz -lm -lfat -logc -lwiiuse -lbte -llightrec -llightning
 
 #---------------------------------------------------------------------------------
 # list of directories containing libraries, this must be the top level containing
