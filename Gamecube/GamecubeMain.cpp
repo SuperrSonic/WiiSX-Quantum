@@ -199,18 +199,18 @@ void loadSettings(int argc, char *argv[])
 #else
 	showFPSonScreen  = 1; // Show FPS on Screen
 #endif
-	printToScreen    = 1; // Show DEBUG text on screen
+	printToScreen    = 0; // Show DEBUG text on screen
 	printToSD        = 0; // Disable SD logging
 	frameLimit		 = 1; // Auto limit FPS
 	frameSkip		 = 0; // Disable frame skipping
-	useDithering		 = 1; // Default dithering
+	useDithering		 = 0; // Default dithering
 	saveEnabled      = 0; // Don't save game
 	nativeSaveDevice = 0; // SD
 	saveStateDevice	 = 0; // SD
 	autoSave         = 1; // Auto Save Game
 	creditsScrolling = 0; // Normal menu for now
 	dynacore         = 0; // Dynarec
-	screenMode		 = 0; // Stretch FB horizontally
+	screenMode		 = CONF_GetAspectRatio() != CONF_ASPECT_16_9 ? 0 : SCREENMODE_16x9; // Stretch FB horizontally
 	videoMode		 = VIDEOMODE_AUTO;
 	videoWidth		 = VIDEOWIDTH_640;
 	videoLinear      = LINEAR_2x;
@@ -246,7 +246,8 @@ void loadSettings(int argc, char *argv[])
 	Config.PsxAuto = 1; //Autodetect
 	Config.cycle_multiplier = CYCLE_MULT_DEFAULT;
 	Config.GpuListWalking = -1;
-	LoadCdBios = BOOTTHRUBIOS_NO;
+	LoadCdBios = BOOTTHRUBIOS_YES;
+	biosDevice = BIOSDEVICE_SD;
 	
 	strcpy(Config.PluginsDir, "plugins");
 	strcpy(Config.Gpu, "builtin_gpu");
