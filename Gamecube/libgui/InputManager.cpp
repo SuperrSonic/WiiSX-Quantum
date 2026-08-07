@@ -36,10 +36,10 @@ Input::Input()
 #ifdef HW_RVL
 	CONF_Init();
 	WPAD_Init();
-	WPAD_SetIdleTimeout(120);
-	WPAD_SetVRes(WPAD_CHAN_ALL, 640, 480);
+	//WPAD_SetIdleTimeout(120);
+	//WPAD_SetVRes(WPAD_CHAN_ALL, 640, 480);
 	WPAD_SetDataFormat(WPAD_CHAN_ALL, WPAD_FMT_BTNS_ACC_IR); 
-	WPAD_SetPowerButtonCallback((WPADShutdownCallback)ShutdownWii);
+	//WPAD_SetPowerButtonCallback((WPADShutdownCallback)ShutdownWii);
 	SYS_SetPowerCallback(ShutdownWii);
 
 #endif
