@@ -50,7 +50,7 @@ while(status != WPAD_ERR_NONE) {
     WPAD_ScanPads();
     
     // Check if Player 1 has successfully established a data stream
-    status = WPAD_GetStatus(WPAD_CHAN_0);
+    status = WPAD_GetStatus();
     
     // Feed the Wii video engine so the console doesn't freeze/hang
     VIDEO_WaitVSync();
