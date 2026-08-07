@@ -197,13 +197,13 @@ void loadSettings(int argc, char *argv[])
 #ifdef RELEASE
 	showFPSonScreen  = 0; // Don't show FPS on Screen
 #else
-	showFPSonScreen  = 1; // Show FPS on Screen
+	showFPSonScreen  = 0; // Show FPS on Screen
 #endif
 	printToScreen    = 0; // Show DEBUG text on screen
 	printToSD        = 0; // Disable SD logging
 	frameLimit		 = 1; // Auto limit FPS
 	frameSkip		 = 0; // Disable frame skipping
-	useDithering		 = 0; // Default dithering
+	useDithering	 = 0; // Default dithering
 	saveEnabled      = 0; // Don't save game
 	nativeSaveDevice = 0; // SD
 	saveStateDevice	 = 0; // SD
@@ -236,7 +236,7 @@ void loadSettings(int argc, char *argv[])
 	memset(&Config, 0, sizeof(PcsxConfig));
 	strcpy(Config.Net,"Disabled");
 	Config.PsxOut = 1;
-	Config.HLE = 1;
+	Config.HLE = 0;
 	Config.Xa = 0;  //XA enabled
 	Config.Cdda = 0; //CDDA enabled
 	spu_config.iUseThread = 0;	// Don't enable, broken on GC/Wii
