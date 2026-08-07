@@ -241,6 +241,8 @@ void go(void);
 extern char menuActive;
 extern "C" unsigned int usleep(unsigned int us);
 
+extern void Func_BiosSelectSD();
+
 void Func_PlayGame()
 {
 	if(!hasLoadedISO)
@@ -248,6 +250,9 @@ void Func_PlayGame()
 		menu::MessageBox::getInstance().setMessage("Load a game first.");
 		return;
 	}
+	
+	// Big hack time, forces game to start
+	Func_BiosSelectSD();
 	
 	//Wait until 'A' button released before play/resume game
 	menu::Cursor::getInstance().setFreezeAction(true);

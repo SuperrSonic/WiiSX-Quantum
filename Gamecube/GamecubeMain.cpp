@@ -236,7 +236,7 @@ void loadSettings(int argc, char *argv[])
 	memset(&Config, 0, sizeof(PcsxConfig));
 	strcpy(Config.Net,"Disabled");
 	Config.PsxOut = 1;
-	Config.HLE = 0;
+	Config.HLE = 1;
 	Config.Xa = 0;  //XA enabled
 	Config.Cdda = 0; //CDDA enabled
 	spu_config.iUseThread = 0;	// Don't enable, broken on GC/Wii
