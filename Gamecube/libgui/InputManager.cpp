@@ -33,7 +33,7 @@ namespace menu {
 Input::Input()
 {
 	PAD_Init();
-#ifdef HW_RVL
+//#ifdef HW_RVL
 	CONF_Init();
 	WPAD_Init();
 	WPAD_SetIdleTimeout(120);
@@ -41,7 +41,7 @@ Input::Input()
 	WPAD_SetDataFormat(WPAD_CHAN_ALL, WPAD_FMT_BTNS_ACC_IR); 
 	WPAD_SetPowerButtonCallback((WPADShutdownCallback)ShutdownWii);
 	SYS_SetPowerCallback(ShutdownWii);
-#endif
+//#endif
 //	VIDEO_SetPostRetraceCallback (PAD_ScanPads);
 }
 
@@ -54,19 +54,19 @@ void Input::refreshInput()
 	if(padNeedScan){ gc_connected = PAD_ScanPads(); padNeedScan = 0; }
 	PAD_Read(gcPad);
 	PAD_Clamp(gcPad);
-#ifdef HW_RVL
+//#ifdef HW_RVL
 	if(wpadNeedScan){ WPAD_ScanPads(); wpadNeedScan = 0; }
 	//WPAD_ScanPads();
 	wiiPad = WPAD_Data(0);
-#endif
+//#endif
 }
 
-#ifdef HW_RVL
+//#ifdef HW_RVL
 WPADData* Input::getWpad()
 {
 	return wiiPad;
 }
-#endif
+//#endif
 
 PADStatus* Input::getPad()
 {
