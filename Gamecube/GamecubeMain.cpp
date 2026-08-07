@@ -408,9 +408,9 @@ int main(int argc, char *argv[])
 		strncpy(AutobootROM, argv[2], sizeof(AutobootROM));
 	}
 
-	Autoboot = true;
-	strncpy(AutobootPath, "sd:/wiisx/isos/", sizeof(AutobootPath));
-	strncpy(AutobootROM, "PRLR.cue", sizeof(AutobootROM));
+	//Autoboot = true;
+	//strncpy(AutobootPath, "sd:/wiisx/isos/", sizeof(AutobootPath));
+	//strncpy(AutobootROM, "PRLR.cue", sizeof(AutobootROM));
 	
 	loadSettings(argc, argv);
 	MenuContext *menu = new MenuContext(vmode);

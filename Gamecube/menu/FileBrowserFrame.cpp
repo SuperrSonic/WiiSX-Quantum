@@ -580,13 +580,6 @@ void fileBrowserFrame_AutoBootFile()
 	fileBrowserFrame_LoadFile(i);
 	pMenuContext->setActiveFrame(MenuContext::FRAME_MAIN);
 	Func_SetPlayGame();
-	
-	//try to fix autoboot
-	SysInit ();
-	//CheckCdrom();
-	SysReset();
-	//LoadCdrom();
-	
 	Func_PlayGame();
 	return;
 }
