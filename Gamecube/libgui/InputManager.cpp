@@ -26,7 +26,7 @@
 
 void ShutdownWii();
 
-
+extern "C" int stop;
 
 namespace menu {
 	
