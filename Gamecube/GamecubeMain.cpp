@@ -223,7 +223,7 @@ static bool Prefer240p()
 	s32 fd = -1;
 	fd = IOS_Open(_vcsettings_path, IPC_OPEN_READ);
 	if(fd > -1) {
-		vcSettings * vc_buf = memalign(32, ALIGN32(sizeof(vcSettings)));
+		vcSettings * vc_buf = (vcSettings *) memalign(32, ALIGN32(sizeof(vcSettings)));
 		if(vc_buf) {
 			if(IOS_Read(fd, vc_buf, sizeof(vcSettings)) == sizeof(vcSettings)) {
 				if(vc_buf->ds)
