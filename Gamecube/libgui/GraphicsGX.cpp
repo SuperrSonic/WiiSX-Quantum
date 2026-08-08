@@ -84,7 +84,7 @@ Graphics::Graphics(GXRModeObj *rmode)
 		break;
 	case VIDEOMODE_DS:
 		is240p = 1;
-		vmode = isPAL ? &TVEurgb60Hz240DsAa : &TVNtsc240DsAa;
+		vmode = isPAL ? &TVEurgb60Hz240Ds : &TVNtsc240Ds;
 		memcpy( &vmode_phys, vmode, sizeof(GXRModeObj));
 		break;
 	}

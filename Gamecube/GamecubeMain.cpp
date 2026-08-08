@@ -187,6 +187,54 @@ void readConfig(FILE* f);
 void writeConfig(FILE* f);
 int checkBiosExists(int testDevice);
 
+const char _vcsettings_path[] __attribute__((aligned(32))) =
+              "/shared2/menu/vc/settings.sav";
+
+typedef struct _vcSettings
+{
+	u32 id_1;
+	u8 unk_1;
+	u8 unk_2;
+	u8 ds;
+	u8 unk_3; // Seen it enabled
+	u32 id_2; // A copy of id_1
+	u8 valid; // Seems to require being 1 or the file is invalid
+	u8 unk_4;
+	u8 unk_5;
+	u8 unk_6;
+	u32 unused_1;
+	u8 unused_2;
+	u8 unused_3;
+	u8 n3ds_port; // I use this one to set the player number for 3DS
+	u8 unused_4;
+	u8 unused_rest[8];
+} vcSettings;
+
+static bool Prefer240p()
+{
+	// Have component cable + progressive scan set means no 240p
+	if(CONF_GetProgressiveScan() > 0 && VIDEO_HaveComponentCable())
+		return false;
+
+	// Read the VC settings to determine if 240p is preferred
+	bool res = false;
+	s32 fd = -1;
+	fd = IOS_Open(_vcsettings_path, IPC_OPEN_RW);
+	if(fd > -1) {
+		vcSettings * vc_buf = memalign(32, ALIGN32(sizeof(vcSettings)));
+		if(vc_buf) {
+			if(IOS_Read(fd, vc_buf, sizeof(vcSettings)) == sizeof(vcSettings)) {
+				if(vc_buf->ds)
+					res = true;
+			}
+			free(vc_buf);
+		}
+		IOS_Close(fd);
+	}
+
+	return res;
+}
+
 void loadSettings(int argc, char *argv[])
 {
 	// Default Settings
@@ -211,7 +259,7 @@ void loadSettings(int argc, char *argv[])
 	creditsScrolling = 0; // Normal menu for now
 	dynacore         = 0; // Dynarec
 	screenMode		 = CONF_GetAspectRatio() != CONF_ASPECT_16_9 ? 0 : SCREENMODE_16x9; // Stretch FB horizontally
-	videoMode		 = VIDEOMODE_AUTO;
+	videoMode		 = Prefer240p() ? VIDEOMODE_DS : VIDEOMODE_AUTO;
 	videoWidth		 = VIDEOWIDTH_640;
 	videoLinear      = LINEAR_2x;
 	fileSortMode	 = FILESORT_DIRS_FIRST;
