@@ -187,6 +187,8 @@ void readConfig(FILE* f);
 void writeConfig(FILE* f);
 int checkBiosExists(int testDevice);
 
+#define ALIGN32(x) (((x) + 31) & ~31)
+
 const char _vcsettings_path[] __attribute__((aligned(32))) =
               "/shared2/menu/vc/settings.sav";
 
@@ -219,7 +221,7 @@ static bool Prefer240p()
 	// Read the VC settings to determine if 240p is preferred
 	bool res = false;
 	s32 fd = -1;
-	fd = IOS_Open(_vcsettings_path, IPC_OPEN_RW);
+	fd = IOS_Open(_vcsettings_path, IPC_OPEN_READ);
 	if(fd > -1) {
 		vcSettings * vc_buf = memalign(32, ALIGN32(sizeof(vcSettings)));
 		if(vc_buf) {
