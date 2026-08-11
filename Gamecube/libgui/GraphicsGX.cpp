@@ -243,7 +243,7 @@ void Graphics::swapBuffers()
 	VIDEO_SetNextFramebuffer(xfb[which_fb]);
 	if(first_frame) {
 		first_frame = false;
-	//	if(!Autoboot)
+		if(!Autoboot)
 			VIDEO_SetBlack(GX_FALSE);
 	}
 	VIDEO_Flush();

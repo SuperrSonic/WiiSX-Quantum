@@ -1014,6 +1014,9 @@ void Func_BiosSelectSD()
 	int needInit = 0;
 	if(checkBiosExists(BIOSDEVICE_SD) == FILE_BROWSER_ERROR_NO_FILE) {
 		menu::MessageBox::getInstance().setMessage("BIOS not found on SD");
+		
+		// SuSo: If no BIOS is found, load the openbios, this is done in psxmem.c
+		
 		if(hasLoadedISO && biosDevice != BIOSDEVICE_HLE){ SysClose(); needInit = 1; }
 		biosDevice = BIOSDEVICE_HLE;
 		SelectBtnInGroup(BTN_HLE, LBL_GENERAL_BIOS);

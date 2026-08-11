@@ -251,7 +251,7 @@ void Func_PlayGame()
 		return;
 	}
 	
-	// Big hack time, forces game to start
+	// SuSo: Big hack time, forces game to start
 	Func_BiosSelectSD();
 	
 	//Wait until 'A' button released before play/resume game
@@ -273,6 +273,9 @@ void Func_PlayGame()
 	}
 	menu::Cursor::getInstance().setFreezeAction(false);
 	menu::Focus::getInstance().setFreezeAction(false);
+	
+	// SuSo: Always tears when starting game
+	VIDEO_WaitVSync();
 
 	menu::Gui::getInstance().gfx->clearEFB((GXColor){0, 0, 0, 0xFF}, 0x000000);
 #ifdef HW_RVL
