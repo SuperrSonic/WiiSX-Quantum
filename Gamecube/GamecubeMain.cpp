@@ -4327,12 +4327,10 @@ int main(int argc, char *argv[])
 	const char *titlepath;
 	titlepath = title_get_path(); //should always be 29 characters
 	char contentPath[pathLEN] = {0};
-	char ROMpath[pathLEN] = {0};
-	//sprintf(dataPath, "nand:%s/", titlepath);
 	snprintf(contentPath, pathLEN, "nand:%s", titlepath);
 	contentPath[0x1E] = 0; //remove 'data'
-	snprintf(ROMpath, pathLEN, "%scontent/00000002.app", contentPath);
-	
+	snprintf(AutobootPath, pathLEN, "%scontent/", contentPath);
+	strncpy(AutobootROM, "00000002.app", sizeof(AutobootROM));
 	createBanner(titlepath);
 	Autoboot = true;
 #endif
