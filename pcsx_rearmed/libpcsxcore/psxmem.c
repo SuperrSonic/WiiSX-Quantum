@@ -266,7 +266,9 @@ void psxMemReset() {
 	// SuSo: for channels, just load openbios
 	if(Autoboot) {
 		// This check makes it easy to disable by hex editing
-		if(strncmp(&openBios[0x78], "OpenBIOS", 8) == 0) {
+		//if(strncmp(&openBios[0x78], "OpenBIOS", 8) == 0) {
+		u32 magic = 0xFFFFFFFF;
+		if(memcmp(&openBios[0], &magic, 4) != 0) {
 			Config.HLE = FALSE;
 			memcpy(psxR, openBios, 0x80000);
 			return;
