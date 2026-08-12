@@ -622,7 +622,8 @@ static int _ISFS_read_r(struct _reent *r, void *fd_ptr, char *buf, size_t len) {
 	return read;
 }
 
-static int _ISFS_write_r(struct _reent *r UNUSEDb, int fd, const char *buf, size_t len) {
+static int _ISFS_write_r(struct _reent *r UNUSEDb, void *fd_ptr, const char *buf, size_t len) {
+	int fd = (int)(intptr_t)fd_ptr;
 
 	if(READ_ONLY) {
 		r->_errno = EACCES;
@@ -665,7 +666,9 @@ static int _ISFS_write_r(struct _reent *r UNUSEDb, int fd, const char *buf, size
 	return wrote;
 }
 
-static off_t _ISFS_seek_r(struct _reent *r, int fd, off_t pos, int dir) {
+static off_t _ISFS_seek_r(struct _reent *r, void *fd_ptr, off_t pos, int dir) {
+	int fd = (int)(intptr_t)fd_ptr;
+
 	FILE_STRUCT *file = (FILE_STRUCT *)fd;
 	if (file->fd < 0) {
 		r->_errno = EBADF;
@@ -686,7 +689,9 @@ static off_t _ISFS_seek_r(struct _reent *r, int fd, off_t pos, int dir) {
 	return ret;
 }
 
-static int _ISFS_fstat_r(struct _reent *r, int fd, struct stat *st) {
+static int _ISFS_fstat_r(struct _reent *r, void *fd_ptr, struct stat *st) {
+	int fd = (int)(intptr_t)fd_ptr;
+
 	FILE_STRUCT *file = (FILE_STRUCT *)fd;
 	if (file->fd < 0) {
 		r->_errno = EBADF;
