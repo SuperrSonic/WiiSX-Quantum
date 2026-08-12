@@ -847,7 +847,7 @@ static DIR_ITER *_ISFS_diropen_r(struct _reent *r, DIR_ITER *dirState, const cha
 		r->_errno = ENOENT;
 		return NULL;
 	}
-	state->entry = malloc(sizeof(DIR_ENTRY));
+	state->entry = (void *) malloc(sizeof(DIR_ENTRY));
 	if(!state->entry) {
 		free(abspath);
 		r->_errno = ENOMEM;
@@ -1054,7 +1054,7 @@ static int _ISFS_chmod_r(struct _reent *r, const char *path, mode_t mode)
 		return -1;
 	}
 
-	char *pAbsPath = malloc(ISFS_MAXPATHLEN);
+	char *pAbsPath = (void *) malloc(ISFS_MAXPATHLEN);
 	if(!pAbsPath) {
 		r->_errno = ENOMEM;
 		return -1;
