@@ -60,7 +60,7 @@ extern "C" {
 
 #ifdef WII
 
-extern int Playlog_Exit(void);
+extern int Playlog_Exit();
 
 #define NAND_TITLE 1
 //#undef NAND_TITLE
