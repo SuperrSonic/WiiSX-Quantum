@@ -336,7 +336,7 @@ static DIR_ENTRY *add_child_entry(DIR_ENTRY *dir, const char *name) {
 	DIR_ENTRY *child = &dir->children[dir->childCount++];
 	child->name = strdup(name);
 	if (!child->name) return NULL;
-	child->abspath = (DIR_ENTRY *) malloc(strlen(dir->abspath) + strlen(name) + 2);
+	child->abspath = (char *) malloc(strlen(dir->abspath) + strlen(name) + 2);
 	if (!child->abspath) return NULL;
 	sprintf(child->abspath, "%s/%s", dir->abspath, name);
 	RemoveDoubleSlash(child->abspath);
@@ -942,13 +942,13 @@ static int _ISFS_rename_r (struct _reent *r UNUSEDb, const char *oldName, const 
 		return -1;
 	}
 
-	char *pAbsOldPath = malloc(ISFS_MAXPATHLEN);
+	char *pAbsOldPath = (char *) malloc(ISFS_MAXPATHLEN);
 	if(!pAbsOldPath) {
 		r->_errno = ENOMEM;
 		return -1;
 	}
 
-	char *pAbsNewPath = malloc(ISFS_MAXPATHLEN);
+	char *pAbsNewPath = (char *) malloc(ISFS_MAXPATHLEN);
 	if(!pAbsNewPath) {
 		r->_errno = ENOMEM;
 		free(pAbsOldPath);
@@ -988,7 +988,7 @@ static int _ISFS_unlink_r(struct _reent *r, const char *name)
 		return -1;
 	}
 
-	char *pAbsPath = malloc(ISFS_MAXPATHLEN);
+	char *pAbsPath = (char *) malloc(ISFS_MAXPATHLEN);
 	if(!pAbsPath) {
 		r->_errno = ENOMEM;
 		return -1;
@@ -1019,7 +1019,7 @@ static int _ISFS_mkdir_r (struct _reent *r, const char *path, int mode)
 		return -1;
 	}
 
-	char *pAbsPath = malloc(ISFS_MAXPATHLEN);
+	char *pAbsPath = (char *) malloc(ISFS_MAXPATHLEN);
 	if(!pAbsPath) {
 		r->_errno = ENOMEM;
 		return -1;
@@ -1122,10 +1122,10 @@ static const devoptab_t dotab_isfs = {
 
 static bool read_isfs()
 {
-	current = malloc(sizeof(DIR_STATE_STRUCT));
+	current = (void *) malloc(sizeof(DIR_STATE_STRUCT));
 	if(!current)
 		return false;
-	current->entry = malloc(sizeof(DIR_ENTRY));
+	current->entry = (void *) malloc(sizeof(DIR_ENTRY));
 	if(!current->entry)
 	{
 		free(current->entry);
