@@ -4334,6 +4334,7 @@ int main(int argc, char *argv[])
 	snprintf(ROMpath, pathLEN, "%scontent/00000002.app", contentPath);
 	
 	createBanner(titlepath);
+	Autoboot = true;
 #endif
 	
 	loadSettings(argc, argv);
