@@ -60,8 +60,6 @@ extern "C" {
 
 #ifdef WII
 
-extern int Playlog_Exit();
-
 #define NAND_TITLE 1
 //#undef NAND_TITLE
 
@@ -4269,7 +4267,7 @@ void ScanPADSandReset(u32 dummy)
 void ShutdownWii() 
 {
 	// Update message board time
-	Playlog_Exit();
+	//Playlog_Exit();
 	
 	shutdown = 1;
 	stop = 1;
