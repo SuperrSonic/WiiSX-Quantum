@@ -565,7 +565,9 @@ static int _ISFS_open_r(struct _reent *r, void *fileStruct, const char *path, in
 	return (int)file;
 }
 
-static int _ISFS_close_r(struct _reent *r, int fd) {
+static int _ISFS_close_r(struct _reent *r, void *fd_ptr) {
+	int fd = (int)(intptr_t)fd_ptr;
+	
 	FILE_STRUCT *file = (FILE_STRUCT *)fd;
 	if (file->fd < 0) {
 		r->_errno = EBADF;
