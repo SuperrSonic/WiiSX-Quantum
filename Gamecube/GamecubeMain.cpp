@@ -847,7 +847,7 @@ static DIR_ITER *_ISFS_diropen_r(struct _reent *r, DIR_ITER *dirState, const cha
 		r->_errno = ENOENT;
 		return NULL;
 	}
-	state->entry = (void *) malloc(sizeof(DIR_ENTRY));
+	state->entry = (DIR_ENTRY *) malloc(sizeof(DIR_ENTRY));
 	if(!state->entry) {
 		free(abspath);
 		r->_errno = ENOMEM;
@@ -1054,7 +1054,7 @@ static int _ISFS_chmod_r(struct _reent *r, const char *path, mode_t mode)
 		return -1;
 	}
 
-	char *pAbsPath = (void *) malloc(ISFS_MAXPATHLEN);
+	char *pAbsPath = (char *) malloc(ISFS_MAXPATHLEN);
 	if(!pAbsPath) {
 		r->_errno = ENOMEM;
 		return -1;
@@ -1122,10 +1122,10 @@ static const devoptab_t dotab_isfs = {
 
 static bool read_isfs()
 {
-	current = (void *) malloc(sizeof(DIR_STATE_STRUCT));
+	current = (DIR_STATE_STRUCT *) malloc(sizeof(DIR_STATE_STRUCT));
 	if(!current)
 		return false;
-	current->entry = (void *) malloc(sizeof(DIR_ENTRY));
+	current->entry = (DIR_ENTRY *) malloc(sizeof(DIR_ENTRY));
 	if(!current->entry)
 	{
 		free(current->entry);
