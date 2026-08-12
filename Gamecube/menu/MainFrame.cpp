@@ -273,9 +273,6 @@ void Func_PlayGame()
 	}
 	menu::Cursor::getInstance().setFreezeAction(false);
 	menu::Focus::getInstance().setFreezeAction(false);
-	
-	// SuSo: Always tears when starting game
-	VIDEO_WaitVSync();
 
 	menu::Gui::getInstance().gfx->clearEFB((GXColor){0, 0, 0, 0xFF}, 0x000000);
 #ifdef HW_RVL
