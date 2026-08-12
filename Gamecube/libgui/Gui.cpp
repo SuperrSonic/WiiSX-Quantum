@@ -39,7 +39,7 @@ extern "C" {
 #include <malloc.h>
 #include <gctypes.h>
 
-static int Playlog_Exit(void);
+//static int Playlog_Exit(void);
 
 #define ALIGN32(x) (((x) + 31) & ~31)
 #define SECONDS_TO_2000 946684800LL

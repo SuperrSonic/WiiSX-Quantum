@@ -60,14 +60,12 @@ extern "C" {
 
 #ifdef WII
 
+extern int Playlog_Exit(void);
+
 #define NAND_TITLE 1
 //#undef NAND_TITLE
 
 #ifdef NAND_TITLE
-//#include <mgba-util/platform/wii/isfs.h>
-//#include <mgba-util/platform/wii/title.h>
-//extern uint8_t _binary_banner_tpl_start[];
-//extern uint8_t _binary_banner_tpl_end[];
 
 #define pathLEN 128
 
@@ -217,7 +215,7 @@ static void get_uid(void) {
 		ISFS_GetFileStats(fd, &__st);
 		DCInvalidateRange(&__st, sizeof(__st));
 		
-		uid_bin = memalign(32, __st.file_length);
+		uid_bin = (u8 *) memalign(32, __st.file_length);
 		ISFS_Read(fd, uid_bin, __st.file_length);
 		ISFS_Close(fd);
 		int id = 0;
@@ -329,16 +327,16 @@ static inline void RemoveDoubleSlash(char *str)
 
 static DIR_ENTRY *add_child_entry(DIR_ENTRY *dir, const char *name) {
 	if(!dir->children)
-		dir->children = malloc(sizeof(DIR_ENTRY));
+		dir->children = (DIR_ENTRY_STRUCT *) malloc(sizeof(DIR_ENTRY));
 
-	DIR_ENTRY *newChildren = realloc(dir->children, (dir->childCount + 1) * sizeof(DIR_ENTRY));
+	DIR_ENTRY *newChildren = (DIR_ENTRY *) realloc(dir->children, (dir->childCount + 1) * sizeof(DIR_ENTRY));
 	if (!newChildren) return NULL;
 	bzero(newChildren + dir->childCount, sizeof(DIR_ENTRY));
 	dir->children = newChildren;
 	DIR_ENTRY *child = &dir->children[dir->childCount++];
 	child->name = strdup(name);
 	if (!child->name) return NULL;
-	child->abspath = malloc(strlen(dir->abspath) + strlen(name) + 2);
+	child->abspath = (DIR_ENTRY *) malloc(strlen(dir->abspath) + strlen(name) + 2);
 	if (!child->abspath) return NULL;
 	sprintf(child->abspath, "%s/%s", dir->abspath, name);
 	RemoveDoubleSlash(child->abspath);
@@ -496,7 +494,7 @@ extern u32 ownerID;
 static int _ISFS_open_r(struct _reent *r, void *fileStruct, const char *path, int flags, int mode) {
 	FILE_STRUCT *file = (FILE_STRUCT *)fileStruct;
 
-	char *abspath = malloc(ISFS_MAXPATHLEN);
+	char *abspath = (char *) malloc(ISFS_MAXPATHLEN);
 	if(!abspath) {
 		r->_errno = ENOMEM;
 		return -1;
@@ -713,7 +711,7 @@ static int _ISFS_fstat_r(struct _reent *r, int fd, struct stat *st) {
 }
 
 static int _ISFS_stat_r(struct _reent *r, const char *path, struct stat *st) {
-	char *abspath = malloc(ISFS_MAXPATHLEN);
+	char *abspath = (char *) malloc(ISFS_MAXPATHLEN);
 	if(!abspath) return -1;
 
 	char *ptr = strchr(path, ':');
@@ -792,7 +790,7 @@ static int _ISFS_stat_r(struct _reent *r, const char *path, struct stat *st) {
 
 static int _ISFS_chdir_r(struct _reent *r, const char *path) {
 
-	char *abspath = malloc(ISFS_MAXPATHLEN);
+	char *abspath = (char *) malloc(ISFS_MAXPATHLEN);
 	if(!abspath) return -1;
 
 	strncpy(abspath, path, ISFS_MAXPATHLEN-1);
@@ -831,7 +829,7 @@ static int _ISFS_chdir_r(struct _reent *r, const char *path) {
 static DIR_ITER *_ISFS_diropen_r(struct _reent *r, DIR_ITER *dirState, const char *path) {
 
 	DIR_STATE_STRUCT *state = (DIR_STATE_STRUCT *)(dirState->dirStruct);
-	char *abspath = malloc(ISFS_MAXPATHLEN);
+	char *abspath = (char *) malloc(ISFS_MAXPATHLEN);
 	if(!abspath) return NULL;
 
 	char *ptr = strchr(path, ':');
