@@ -300,7 +300,7 @@ void loadSettings(int argc, char *argv[])
 	biosDevice = BIOSDEVICE_SD;
 	
 	// SuSo: Try to downclock bios
-	Config.cycle_multiplier_override = 310;
+	Config.cycle_multiplier_override = 400;
 	
 	strcpy(Config.PluginsDir, "plugins");
 	strcpy(Config.Gpu, "builtin_gpu");

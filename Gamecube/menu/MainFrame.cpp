@@ -336,8 +336,8 @@ void Func_PlayGame()
   VIDEO_Configure(vmode);
   VIDEO_Flush();
 
-  //GX_SetViewport(0,0,vmode->fbWidth,vmode->efbHeight,0,1);
-  GX_SetViewport(1.0f/24.0f,1.0f/24.0f,vmode->fbWidth,vmode->efbHeight,0,1);
+  GX_SetViewport(0,0,vmode->fbWidth,vmode->efbHeight,0,1);
+  //GX_SetViewport(1.0f/24.0f,1.0f/24.0f,vmode->fbWidth,vmode->efbHeight,0,1);
   //GX_SetScissor(0,0,vmode->fbWidth,vmode->efbHeight,0,1);
   GX_SetDispCopySrc(0,0,vmode->fbWidth,vmode->efbHeight);
   GX_SetDispCopyDst(vmode->fbWidth,vmode->xfbHeight);

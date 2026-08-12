@@ -1032,7 +1032,7 @@ void Func_BiosSelectSD()
 		SysReset();
 		LoadCdrom();
 		Func_SetPlayGame();
-		menu::MessageBox::getInstance().setMessage("Game Reset");
+		//menu::MessageBox::getInstance().setMessage("Game Reset");
 	}
 }
 
