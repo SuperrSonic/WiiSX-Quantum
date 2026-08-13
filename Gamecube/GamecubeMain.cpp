@@ -4466,8 +4466,22 @@ int loadISO(fileBrowser_file* file)
 		// Try loading everything
 		saveFile_init(saveFile_dir);
 		
-		sprintf(Config.Mcd1,"%s/%s.mcd",saveFile_dir,CdromId);
-		sprintf(Config.Mcd2,"%s/%s-2.mcd",saveFile_dir,CdromId);
+		// SuSo: MCD loading can be overriden here
+#ifdef NAND_TITLE
+		if(Autoboot) {
+			const char *titlepath;
+			titlepath = title_get_path();
+			sprintf(Config.Mcd1, "nand:%s%s.mcd", titlepath, CdromId);
+			
+			//sprintf(Config.Mcd1,"%s/%s.mcd",saveFile_dir,CdromId);
+			//sprintf(Config.Mcd2,"%s/%s-2.mcd",saveFile_dir,CdromId);
+		} else {
+#endif
+			sprintf(Config.Mcd1,"%s/%s.mcd",saveFile_dir,CdromId);
+			sprintf(Config.Mcd2,"%s/%s-2.mcd",saveFile_dir,CdromId);
+#ifdef NAND_TITLE
+		}
+#endif
 		SysPrintf("Memory cards:\r\nMcd1 [%s]\r\nMcd2 [%s]\r\n", Config.Mcd1, Config.Mcd2);
 		LoadMcds(Config.Mcd1, Config.Mcd2);
 		
