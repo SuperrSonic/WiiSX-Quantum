@@ -3856,8 +3856,12 @@ static void createBanner(const char *titlepath)
 	sprintf(bannerPath, "nand:%s/savedata.mcd", titlepath);
 	FILE* fd = fopen(bannerPath, "wb");
 	if(!fd) {
+		// Expand it to 128KB
+		if (fseek(fd, (128 * 1024) - 1, SEEK_SET) == 0)
+			fputc('\0', fd);
 		fclose(fd);
 	}
+	
 	// Enable savestates
 	//sprintf(bannerPath, "%s/nocopy", titlepath);
 	//ISFS_CreateDir(bannerPath, 0, 3, 3, 3);
@@ -4261,13 +4265,6 @@ void ScanPADSandReset(u32 dummy)
 	padNeedScan = wpadNeedScan = 1;
 	if(!((*(u32*)0xCC003000)>>16))
 	stop = 1;
-
-#if 0 // I need something like this to always allow wiimote to return to menu
-	WPAD_ScanPads(); 
-	u32 buttons_down = WPAD_ButtonsDown(0); // Only checks 1st remote
-	if (buttons_down & WPAD_BUTTON_HOME)
-		stop = 1;
-#endif
 }
 
 #ifdef HW_RVL

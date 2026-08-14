@@ -240,7 +240,6 @@ static int _GetKeys(int Control, BUTTONS * Keys, controller_config_t* config, in
 		u32 buttons_down = WPAD_ButtonsDown(0); // Only checks 1st remote
 		if (buttons_down & WPAD_BUTTON_HOME)
 			stop = 1;
-		// If this works, then pressing A could act like a switch to use as pad
 	}
 
 	// Return 1 if whether the exit button(s) are pressed
