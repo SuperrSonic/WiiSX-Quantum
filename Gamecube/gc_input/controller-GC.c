@@ -30,6 +30,8 @@
 #include "controller.h"
 #include "../wiiSXconfig.h"
 
+extern int stop;
+
 enum {
 	ANALOG_AS_ANALOG = 1, C_STICK_AS_ANALOG = 2,
 };
@@ -302,4 +304,10 @@ static void refreshAvailable(void){
 	int i;
 	for(i=0; i<4; ++i)
 		controller_GC.available[i] = (gc_connected & (1<<i));
+
+	// Need Wii Remote to always respond to HOME
+	WPAD_ScanPads();
+	u32 buttons_down = WPAD_ButtonsDown(0); // Only checks 1st remote
+	if (buttons_down & WPAD_BUTTON_HOME)
+		stop = 1;
 }
