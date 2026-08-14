@@ -29,6 +29,7 @@
 #include <ogc/pad.h>
 #include "controller.h"
 #include "../wiiSXconfig.h"
+#include <wiiuse/wpad.h>
 
 extern int stop;
 
