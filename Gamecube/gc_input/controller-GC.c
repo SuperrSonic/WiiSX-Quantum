@@ -232,6 +232,16 @@ static int _GetKeys(int Control, BUTTONS * Keys, controller_config_t* config, in
 		c->rightStickX = GCtoPSXAnalog(stickX);
 		c->rightStickY = GCtoPSXAnalog(config->invertedYR ? stickY : -stickY);
 	}
+	
+	// Wii Remote HOME should always work
+	if(wpadNeedScan) {
+		WPAD_ScanPads();
+		wpadNeedScan = 0;
+		u32 buttons_down = WPAD_ButtonsDown(0); // Only checks 1st remote
+		if (buttons_down & WPAD_BUTTON_HOME)
+			stop = 1;
+		// If this works, then pressing A could act like a switch to use as pad
+	}
 
 	// Return 1 if whether the exit button(s) are pressed
 	return isHeld(config->exit) ? 0 : 1;
@@ -305,10 +315,4 @@ static void refreshAvailable(void){
 	int i;
 	for(i=0; i<4; ++i)
 		controller_GC.available[i] = (gc_connected & (1<<i));
-
-	// Need Wii Remote to always respond to HOME
-	WPAD_ScanPads();
-	u32 buttons_down = WPAD_ButtonsDown(0); // Only checks 1st remote
-	if (buttons_down & WPAD_BUTTON_HOME)
-		stop = 1;
 }
