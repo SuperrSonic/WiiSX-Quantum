@@ -3857,8 +3857,8 @@ static void createBanner(const char *titlepath)
 	FILE* fd = fopen(bannerPath, "wb");
 	if(!fd) {
 		// Expand it to 128KB
-		if (fseek(fd, (128 * 1024) - 1, SEEK_SET) == 0)
-			fputc('\0', fd);
+		const void* src = (const void*)0x80040000;
+		fwrite(src, 1, 0x20000, fd);
 		fclose(fd);
 	}
 	
