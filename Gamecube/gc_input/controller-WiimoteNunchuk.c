@@ -360,12 +360,12 @@ controller_t controller_Wiimote =
 	  analog_sources_wm,
 	  sizeof(menu_combos)/sizeof(menu_combos[0]),
 	  menu_combos,
-	  { .SQU        = &buttons[0],  // None
+	  { .SQU        = &buttons[6],  // B
 	    .CRO        = &buttons[10], // 1
 	    .CIR        = &buttons[11], // 2
-	    .TRI        = &buttons[0],  // None
-	    .R1         = &buttons[7],  // +
-	    .L1         = &buttons[8],  // -
+	    .TRI        = &buttons[5],  // A
+	    .R1         = &buttons[0],  // None
+	    .L1         = &buttons[0],  // None
 	    .R2         = &buttons[0],  // None
 	    .L2         = &buttons[0],  // None
 	    .R3         = &buttons[0],  // None
@@ -374,11 +374,11 @@ controller_t controller_Wiimote =
 	    .DR         = &buttons[4],  // D Down
 	    .DU         = &buttons[3],  // D Right
 	    .DD         = &buttons[2],  // D Left
-	    .START      = &buttons[9],  // Home
-	    .SELECT     = &buttons[0],  // None
+	    .START      = &buttons[7],  // Plus
+	    .SELECT     = &buttons[8],  // Minus
 	    .analogL    = &analog_sources_wm[0], // Tilt
 	    .analogR    = &analog_sources_wm[3], // None
-	    .exit       = &menu_combos[0], // +&-
+	    .exit       = &menu_combos[0], // HOME
 	    .invertedYL = 0,
 	    .invertedYR = 0,
 	  }

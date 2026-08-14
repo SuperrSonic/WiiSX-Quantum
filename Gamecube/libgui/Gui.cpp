@@ -215,9 +215,7 @@ void Gui::draw()
 			//if(Autoboot) // always false at this point
 			// TODO: fix this - if(writePlaylog)
 				Playlog_Exit();
-#endif
-		 	VIDEO_WaitVSync();
-#ifdef WII
+
 			// If this is a Wii U, restore the original aspect ratio
 			if(isWiiU) {
 				write32(0xd8006a0, 0x30000004);

@@ -3859,8 +3859,8 @@ static void createBanner(const char *titlepath)
 		fclose(fd);
 	}
 	// Enable savestates
-	sprintf(bannerPath, "%s/nocopy", titlepath);
-	ISFS_CreateDir(bannerPath, 0, 3, 3, 3);
+	//sprintf(bannerPath, "%s/nocopy", titlepath);
+	//ISFS_CreateDir(bannerPath, 0, 3, 3, 3);
 
 	sprintf(bannerPath, "nand:%s/banner.bin", titlepath);
 
@@ -4261,6 +4261,13 @@ void ScanPADSandReset(u32 dummy)
 	padNeedScan = wpadNeedScan = 1;
 	if(!((*(u32*)0xCC003000)>>16))
 	stop = 1;
+
+#ifdef 0
+	WPAD_ScanPads(); 
+	u32 buttons_down = WPAD_ButtonsDown(0); // Only checks 1st remote
+	if (buttons_down & WPAD_BUTTON_HOME)
+		stop = 1;
+#endif
 }
 
 #ifdef HW_RVL
