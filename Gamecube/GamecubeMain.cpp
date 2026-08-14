@@ -4478,7 +4478,7 @@ int loadISO(fileBrowser_file* file)
 		if(Autoboot) {
 			const char *titlepath;
 			titlepath = title_get_path();
-			sprintf(Config.Mcd1, "nand:%s%s.mcd", titlepath, CdromId);
+			sprintf(Config.Mcd1, "nand:%ssavedata.mcd", titlepath);
 			
 			//sprintf(Config.Mcd1,"%s/%s.mcd",saveFile_dir,CdromId);
 			//sprintf(Config.Mcd2,"%s/%s-2.mcd",saveFile_dir,CdromId);
