@@ -4262,7 +4262,7 @@ void ScanPADSandReset(u32 dummy)
 	if(!((*(u32*)0xCC003000)>>16))
 	stop = 1;
 
-#ifdef 0
+#if 0 // I need something like this to always allow wiimote to return to menu
 	WPAD_ScanPads(); 
 	u32 buttons_down = WPAD_ButtonsDown(0); // Only checks 1st remote
 	if (buttons_down & WPAD_BUTTON_HOME)

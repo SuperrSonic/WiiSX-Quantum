@@ -138,6 +138,11 @@ typedef struct _virtualControllers_t {
 	controller_t* control; // The type of controller being used
 	int           number;  // The physical controller number
 	controller_config_t* config; // This is no longer needed...
+	
+	// For merged controllers (GC + Wii Remote)
+	//controller_t* control2;
+	//int           number2;
+	//controller_config_t* config2;
 } virtualControllers_t;
 
 extern virtualControllers_t virtualControllers[4];
