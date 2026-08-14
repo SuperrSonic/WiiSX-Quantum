@@ -360,8 +360,8 @@ controller_t controller_Wiimote =
 	  analog_sources_wm,
 	  sizeof(menu_combos)/sizeof(menu_combos[0]),
 	  menu_combos,
-	  { .SQU        = &buttons[6],  // B
-	    .CRO        = &buttons[10], // 1
+	  { .SQU        = &buttons[10], // 1
+	    .CRO        = &buttons[6],  // B
 	    .CIR        = &buttons[11], // 2
 	    .TRI        = &buttons[5],  // A
 	    .R1         = &buttons[0],  // None
