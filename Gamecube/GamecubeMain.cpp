@@ -3856,14 +3856,15 @@ static void createBanner(const char *titlepath)
 	
 	// If the game uses a savefile, create it
 	sprintf(bannerPath, "nand:%s/savedata.mcd", titlepath);
-	FILE* fd = fopen(bannerPath, "wb");
+	FILE* fd = fopen(bannerPath, "rb");
 	if(!fd) {
 		// Expand the size to 128 KB
+		fd = fopen(bannerPath, "wb");
 		u8 *mcd_buf = (u8 *) memalign(32, ALIGN32(MCD_SIZE));
 		fwrite(mcd_buf, 1, MCD_SIZE, fd);
-		fclose(fd);
 		free(mcd_buf);
 	}
+	fclose(fd);
 	
 	// Enable savestates
 	//sprintf(bannerPath, "%s/nocopy", titlepath);
@@ -3874,45 +3875,40 @@ static void createBanner(const char *titlepath)
 	// FILE* fd = fopen("nand:/title/00010001/454e4545/data/banner.bin", "rb");
 	fd = fopen(bannerPath, "rb");
 	if(!fd) {
-	u8 header[0x72A0];
-	memset(header, 0, sizeof header);
-	memcpy(header, "WIBN", 4);
-	// header[7] = 1; // no copy or move
-	header[9] = 2; // no animation
-	char sTitle[0x20] = {0};
-	char sSub[0x20] = {0};
-	snprintf(sTitle, 0x20, "Power Rangers                   ");
-	snprintf(sSub,   0x20, "Lightspeed Rescue               ");
-	u8 i = 0;
-	u8 pos = 0;
-	for(i=1; i<0x40; i+=2) {
-		header[0x20+i] = sTitle[pos];
-		++pos;
-		if(pos > strlen(sTitle))
-			break;
-	}
-	i = 0;
-	pos = 0;
-	for(i=1; i<0x40; i+=2) {
-		header[0x60+i] = sSub[pos];
-		++pos;
-		if(pos > strlen(sSub))
-			break;
-	}
+		u8 header[0x72A0];
+		memset(header, 0, sizeof header);
+		memcpy(header, "WIBN", 4);
+		// header[7] = 1; // no copy or move
+		header[9] = 2; // no animation
+		char sTitle[0x20] = {0};
+		char sSub[0x20] = {0};
+		snprintf(sTitle, 0x20, "Power Rangers                   ");
+		snprintf(sSub,   0x20, "Lightspeed Rescue               ");
+		u8 i = 0;
+		u8 pos = 0;
+		for(i=1; i<0x40; i+=2) {
+			header[0x20+i] = sTitle[pos];
+			++pos;
+			if(pos > strlen(sTitle))
+				break;
+		}
+		i = 0;
+		pos = 0;
+		for(i=1; i<0x40; i+=2) {
+			header[0x60+i] = sSub[pos];
+			++pos;
+			if(pos > strlen(sSub))
+				break;
+		}
 	
-	//add banner and icon
-	memcpy(&header[0xA0], &bannerTPL[0x80], 0x6000);
-	memcpy(&header[0x60A0], &bannerTPL[0x6080], 0x1200);
+		// Make banner and icon
+		memcpy(&header[0xA0], &bannerTPL[0x80], 0x6000);
+		memcpy(&header[0x60A0], &bannerTPL[0x6080], 0x1200);
 
-#if 1
- //  s32 bnr_res = -1;
- //  bnr_res = ISFS_CreateFile(bannerPath, 0, 3, 3, 0);
-	fd = fopen(bannerPath, "wb");
-	fwrite(header, 1, sizeof header, fd);
+		fd = fopen(bannerPath, "wb");
+		fwrite(header, 1, sizeof header, fd);
+	}
 	fclose(fd);
-#endif
-	} else
-		fclose(fd);
 }
 #endif
 
