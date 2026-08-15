@@ -3858,16 +3858,11 @@ static void createBanner(const char *titlepath)
 	sprintf(bannerPath, "nand:%s/savedata.mcd", titlepath);
 	FILE* fd = fopen(bannerPath, "wb");
 	if(!fd) {
+		// Expand the size to 128 KB
+		u8 *mcd_buf = (u8 *) memalign(32, ALIGN32(MCD_SIZE));
+		fwrite(mcd_buf, 1, MCD_SIZE, fd);
 		fclose(fd);
-		
-		s32 res = ISFS_Open(filepath, ISFS_OPEN_WRITE);
-		if (res > -1) {
-			// Is this the way?
-			u8 *mcd_buf = memalign(32, ALIGN32(MCD_SIZE));
-			ISFS_Write(res, mcd_buf, MCD_SIZE);
-			ISFS_Close(res);
-			free(mcd_buf);
-		}
+		free(mcd_buf);
 	}
 	
 	// Enable savestates
