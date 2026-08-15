@@ -3847,6 +3847,8 @@ const uint8_t bannerTPL[29312] = {
 
 const int bannerTPL_length = 29312;
 
+#define ALIGN32(x) (((x) + 31) & ~31)
+
 // Implement save banner handling
 static void createBanner(const char *titlepath)
 {
@@ -3856,11 +3858,16 @@ static void createBanner(const char *titlepath)
 	sprintf(bannerPath, "nand:%s/savedata.mcd", titlepath);
 	FILE* fd = fopen(bannerPath, "wb");
 	if(!fd) {
-		// Expand it to 128KB
-		u32 val = 0;
-		fseek(fd, (128 * 1024) - 4, SEEK_SET);
-		fwrite(&val, 1, 4, fd);
 		fclose(fd);
+		
+		s32 res = ISFS_Open(filepath, ISFS_OPEN_WRITE);
+		if (res > -1) {
+			// Is this the way?
+			u8 *mcd_buf = memalign(32, ALIGN32(MCD_SIZE));
+			ISFS_Write(res, mcd_buf, MCD_SIZE);
+			ISFS_Close(res);
+			free(mcd_buf);
+		}
 	}
 	
 	// Enable savestates
@@ -4042,8 +4049,6 @@ void handleConfigPair(char* kv);
 void readConfig(FILE* f);
 void writeConfig(FILE* f);
 int checkBiosExists(int testDevice);
-
-#define ALIGN32(x) (((x) + 31) & ~31)
 
 const char _vcsettings_path[] __attribute__((aligned(32))) =
               "/shared2/menu/vc/settings.sav";
