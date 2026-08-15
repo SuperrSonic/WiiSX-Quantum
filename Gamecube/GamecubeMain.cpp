@@ -3858,8 +3858,8 @@ static void createBanner(const char *titlepath)
 	if(!fd) {
 		// Expand it to 128KB
 		u32 val = 0;
-		fseek(fd, (128 * 1024) - 1, SEEK_SET);
-		fwrite(&val, 1, 1, fd);
+		fseek(fd, (128 * 1024) - 4, SEEK_SET);
+		fwrite(&val, 1, 4, fd);
 		fclose(fd);
 	}
 	
