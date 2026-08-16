@@ -31,6 +31,8 @@
 #include <libpcsxcore/psxcommon.h>
 #include <psemu_plugin_defs.h>
 
+extern bool Autoboot;
+
 extern "C" {
 #include "../../pcsx_rearmed/plugins/dfsound/spu_config.h"
 #include "../gc_input/controller.h"
@@ -676,6 +678,9 @@ SettingsFrame::~SettingsFrame()
 
 void SettingsFrame::activateSubmenu(int submenu)
 {
+	// SuSo: Reduce tabs when using autoboot
+	int tabReduce = Autoboot ? 1 : 0;
+	
 	activeSubmenu = submenu;
 
 	// All buttons: hide; unselect
@@ -712,7 +717,7 @@ void SettingsFrame::activateSubmenu(int submenu)
 			break;
 		case SUBMENU_VIDEO:
 			setDefaultFocus(FRAME_BUTTONS[1].button);
-			for (int i = 0; i < NUM_TAB_BUTTONS; i++)
+			for (int i = tabReduce; i < (NUM_TAB_BUTTONS - tabReduce); i++)
 			{
 				FRAME_BUTTONS[i].button->setVisible(true);
 				FRAME_BUTTONS[i].button->setNextFocus(menu::Focus::DIRECTION_DOWN, GetButtonById(BTN_SHOW_FPS_ON));
@@ -732,7 +737,7 @@ void SettingsFrame::activateSubmenu(int submenu)
 			break;
 		case SUBMENU_INPUT:
 			setDefaultFocus(FRAME_BUTTONS[2].button);
-			for (int i = 0; i < NUM_TAB_BUTTONS; i++)
+			for (int i = tabReduce; i < (NUM_TAB_BUTTONS - tabReduce); i++)
 			{
 				FRAME_BUTTONS[i].button->setVisible(true);
 				FRAME_BUTTONS[i].button->setNextFocus(menu::Focus::DIRECTION_DOWN, GetButtonById(BTN_CONF_INPUT));
@@ -769,7 +774,7 @@ void SettingsFrame::activateSubmenu(int submenu)
 			break;
 		case SUBMENU_AUDIO:
 			setDefaultFocus(FRAME_BUTTONS[3].button);
-			for (int i = 0; i < NUM_TAB_BUTTONS; i++)
+			for (int i = tabReduce; i < (NUM_TAB_BUTTONS - tabReduce); i++)
 			{
 				FRAME_BUTTONS[i].button->setVisible(true);
 				FRAME_BUTTONS[i].button->setNextFocus(menu::Focus::DIRECTION_DOWN, GetButtonById(BTN_DISABLE_AUDIO_YES));

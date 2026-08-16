@@ -98,12 +98,12 @@ struct ButtonInfo
 
 CurrentRomFrame::CurrentRomFrame()
 {
-	for (int i = Autoboot ? 2 : 0; i < NUM_FRAME_BUTTONS; i++)
+	for (int i = Autoboot ? 4 : 0; i < NUM_FRAME_BUTTONS; i++)
 		FRAME_BUTTONS[i].button = new menu::Button(FRAME_BUTTONS[i].buttonStyle, &FRAME_BUTTONS[i].buttonString, 
 										FRAME_BUTTONS[i].x, FRAME_BUTTONS[i].y, 
 										FRAME_BUTTONS[i].width, FRAME_BUTTONS[i].height);
 
-	for (int i = Autoboot ? 2 : 0; i < NUM_FRAME_BUTTONS; i++)
+	for (int i = Autoboot ? 4 : 0; i < NUM_FRAME_BUTTONS; i++)
 	{
 		if (FRAME_BUTTONS[i].focusUp != -1) FRAME_BUTTONS[i].button->setNextFocus(menu::Focus::DIRECTION_UP, FRAME_BUTTONS[FRAME_BUTTONS[i].focusUp].button);
 		if (FRAME_BUTTONS[i].focusDown != -1) FRAME_BUTTONS[i].button->setNextFocus(menu::Focus::DIRECTION_DOWN, FRAME_BUTTONS[FRAME_BUTTONS[i].focusDown].button);
@@ -195,15 +195,15 @@ void Func_SetPlayGame();
 
 void Func_ResetROM()
 {
-if(menu::MessageBox::getInstance().askMessage("Reset game?")) {
-  SysClose();
-	SysInit ();
-	CheckCdrom();
-  SysReset();
-	LoadCdrom();
-	menu::MessageBox::getInstance().setMessage("Game has been reset.");
-	Func_SetPlayGame();
-}
+	if(menu::MessageBox::getInstance().askMessage("Reset game?")) {
+		SysClose();
+		SysInit ();
+		CheckCdrom();
+		SysReset();
+		LoadCdrom();
+		menu::MessageBox::getInstance().setMessage("Game has been reset.");
+		Func_SetPlayGame();
+	}
 }
 
 void Func_SwapCD()

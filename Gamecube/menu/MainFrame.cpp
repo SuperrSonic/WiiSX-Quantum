@@ -186,7 +186,8 @@ void Func_CurrentROM()
 void Func_Settings()
 {
 	menu::Gui::getInstance().menuLogo->setLocation(580.0, 410.0, -50.0);
-	pMenuContext->setActiveFrame(MenuContext::FRAME_SETTINGS,SettingsFrame::SUBMENU_GENERAL);
+	pMenuContext->setActiveFrame(MenuContext::FRAME_SETTINGS,SettingsFrame::SUBMENU_INPUT);
+	// SuSo: SUBMENU_GENERAL doesn't have much going on in NAND_TITLE mode
 }
 
 void Func_Credits()
@@ -355,19 +356,19 @@ void Func_PlayGame()
 
 void Func_SetPlayGame()
 {
-	FRAME_BUTTONS[5].buttonString = FRAME_STRINGS[5];
+	return; //FRAME_BUTTONS[5].buttonString = FRAME_STRINGS[5];
 }
 
 void Func_SetResumeGame()
 {
-	FRAME_BUTTONS[5].buttonString = FRAME_STRINGS[6];
+	return; //FRAME_BUTTONS[5].buttonString = FRAME_STRINGS[6];
 }
 
 void MainFrame::Autoboot()
 {
-	Func_SetPlayGame();
+	//Func_SetPlayGame(); // this probably has no effect, since FRAME_BUTTONS 5 no longer exists
 	setDefaultFocus(FRAME_BUTTONS[4].button);
-	FRAME_BUTTONS[0].buttonString = FRAME_STRINGS[6]; // Change text
-	Func_SetResumeGame(); // Switch to Resume Game
+	FRAME_BUTTONS[0].buttonString = FRAME_STRINGS[6]; // Change text to Reset
+	FRAME_BUTTONS[4].buttonString = FRAME_STRINGS[5]; // Change text to Resume Game
 	autoboot_warn = true;
 }

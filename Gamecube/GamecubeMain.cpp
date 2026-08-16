@@ -4199,6 +4199,8 @@ void loadSettings(int argc, char *argv[])
 #ifdef HW_RVL
 	// On Wii, try USB if SD failed.
 	else {
+		// It's likely that this adds about 5 seconds if no USB device is found
+#ifndef NAND_TITLE
 		configFile_file = &saveDir_libfat_USB;
 		if(configFile_init(configFile_file)) {                //only if device initialized ok
 			FILE* f = fopen( "usb:/wiisx/settings.cfg", "r" );  //attempt to open file
@@ -4227,6 +4229,7 @@ void loadSettings(int argc, char *argv[])
 				fclose(f);
 			}
 		}
+#endif
 	}
 #endif
 #ifdef HW_RVL
