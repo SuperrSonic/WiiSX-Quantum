@@ -119,7 +119,7 @@ cleanup:
 
 
 
-extern bool Autoboot;
+//extern bool Autoboot;
 
 extern char shutdown;
 #ifdef WII

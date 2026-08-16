@@ -679,7 +679,7 @@ SettingsFrame::~SettingsFrame()
 void SettingsFrame::activateSubmenu(int submenu)
 {
 	// SuSo: Reduce tabs when using autoboot
-	int tabReduce = 1; //Autoboot ? 1 : 0;
+	int tabReduce = Autoboot ? 1 : 0;
 	
 	activeSubmenu = submenu;
 
