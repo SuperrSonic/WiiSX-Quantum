@@ -4289,8 +4289,8 @@ void video_mode_init(GXRModeObj *videomode, u32 *fb1, u32 *fb2, u32 *fb3)
 }
 
 bool Autoboot;
-char AutobootROM[1024];
-char AutobootPath[1024];
+char AutobootROM[256];
+char AutobootPath[256];
 
 int main(int argc, char *argv[]) 
 {

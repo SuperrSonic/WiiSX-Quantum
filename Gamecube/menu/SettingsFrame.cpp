@@ -31,7 +31,7 @@
 #include <libpcsxcore/psxcommon.h>
 #include <psemu_plugin_defs.h>
 
-extern bool Autoboot;
+extern char AutobootROM[256];
 
 extern "C" {
 #include "../../pcsx_rearmed/plugins/dfsound/spu_config.h"
@@ -680,7 +680,7 @@ void SettingsFrame::activateSubmenu(int submenu)
 {
 	// SuSo: Reduce tabs when using autoboot
 	int tabReduce = 0;
-	if(Autoboot)
+	if(AutobootROM[0] != 0)
 		tabReduce = 1;
 	
 	activeSubmenu = submenu;
