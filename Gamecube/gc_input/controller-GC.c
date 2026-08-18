@@ -253,11 +253,7 @@ static void pause(int Control){
 static void resume(int Control){ }
 
 static void rumble(int Control, int rumble){
-	//PAD_ControlMotor(Control, (rumble && rumbleEnabled) ? PAD_MOTOR_RUMBLE : PAD_MOTOR_STOP);
-	if(rumble)
-		PAD_ControlMotor(0, PAD_MOTOR_RUMBLE);
-	else
-		PAD_ControlMotor(0, PAD_MOTOR_STOP);
+	PAD_ControlMotor(Control, (rumble && rumbleEnabled) ? PAD_MOTOR_RUMBLE : PAD_MOTOR_STOP);
 }
 
 static void configure(int Control, controller_config_t* config){

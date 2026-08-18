@@ -70,7 +70,7 @@ private:
 };
 
 extern bool Autoboot;
-extern char AutobootROM[1024];
-extern char AutobootPath[1024];
+extern char AutobootROM[256];
+extern char AutobootPath[256];
 
 #endif

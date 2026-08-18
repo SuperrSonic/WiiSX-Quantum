@@ -65,7 +65,7 @@ static const char FRAME_STRINGS[16][15] =
 	  "Automatic",
 	  "Manual",
 	  "None",
-	  "Gamecube Pad",
+	  "GameCube Pad",
 	  "Wii Pad",
 	  "Auto Assign",
 	  "",
