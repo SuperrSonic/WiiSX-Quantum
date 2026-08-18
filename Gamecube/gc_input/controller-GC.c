@@ -240,6 +240,8 @@ static int _GetKeys(int Control, BUTTONS * Keys, controller_config_t* config, in
 		u32 buttons_down = WPAD_ButtonsDown(0); // Only checks 1st remote
 		if (buttons_down & WPAD_BUTTON_HOME)
 			stop = 1;
+		//else if(buttons_down & WPAD_BUTTON_A)
+			//ForcePadType(0, 2);
 	}
 
 	// Return 1 if whether the exit button(s) are pressed

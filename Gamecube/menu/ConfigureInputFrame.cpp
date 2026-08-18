@@ -264,6 +264,19 @@ void Func_AssignPad(int i)
 	assign_controller(i, type, (int) padAssign[i]);
 }
 
+#if 0
+void ForcePadType(int i, int cont) {
+#ifdef HW_RVL
+	padType[i] = (padType[i]+2) % cont;
+#else
+	padType[i] = (padType[i]+1) %2;
+#endif
+
+	if (padType[i]) Func_AssignPad(i);
+	else			unassign_controller(i);
+}
+#endif
+
 void Func_TogglePadType(int i) {
 #ifdef HW_RVL
 	padType[i] = (padType[i]+1) %3;

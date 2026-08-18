@@ -173,8 +173,7 @@ extern virtualControllers_t virtualControllers[4];
 
 void plat_trigger_vibrate(int pad, int low, int high) {
 	if(virtualControllers[pad].inUse)
-		DO_CONTROL(pad, rumble, high);
-		//DO_CONTROL(pad, rumble, low);	// TODO vary this based on small/large motor.
+		DO_CONTROL(pad, rumble, low);	// TODO vary this based on small/large motor.
 }
 
 // Lightgun vars
