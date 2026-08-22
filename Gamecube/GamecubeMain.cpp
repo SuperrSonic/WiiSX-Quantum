@@ -60,7 +60,7 @@ extern "C" {
 
 volatile char msg_main[16] = "GAME SETTINGS";
 volatile char set1[16]     = "ScaleFilter=2";
-volatile char set2[16]     = "VFilter=0";
+volatile char set2[16]     = "Deflicker=0";
 volatile char set3[16]     = "Dither=0";
 volatile char set4[16]     = "Reverb=1";
 volatile char set5[16]     = "Volume=1";
@@ -4275,14 +4275,18 @@ void loadSettings(int argc, char *argv[])
 		if((set1[12] - '0') < 3)
 			videoLinear = (set1[12] - '0');
 		
-		if((set2[8] - '0') < 2)
-			deflicker = (set2[8] - '0');
+		if((set2[10] - '0') < 2)
+			deflicker = (set2[10] - '0');
 		
 		if((set3[7] - '0') < 2)
 			useDithering = (set3[7] - '0');
 		
 		if((set4[7] - '0') < 2)
 			spu_config.iUseReverb = (set4[7] - '0');
+		
+		//if((set5[7] - '0') < 10)
+			//spu_config.iVolume = 640 + (9 - (set5[7] - '0')) * 35;
+		// may cause problems in the GUI
 		
 		if((set6[5] - '0') > 0 && (set6[5] - '0') < 10)
 			darkMask -= (darkMask * ((set6[5] - '0') * 10)) / 100;

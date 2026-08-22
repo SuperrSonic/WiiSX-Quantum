@@ -560,23 +560,11 @@ float Graphics::getCurrentTransparency(int index)
 }
 
 void Graphics::setInGameVMode() {
-	//if(vmode->efbHeight < 300)
-		//return;
+	if(vmode->efbHeight < 300)
+		return;
 
 	// Set deflicker
 	u8 vfilter_res[7] = {8, 8, 10, 12, 10, 8, 8};
-
-	// SuSo: Prefer downsampling
-	if(vmode->efbHeight < 300) {
-		vfilter_res[0] = 0;
-		vfilter_res[1] = 0;
-		vfilter_res[2] = 0;
-		vfilter_res[3] = 16;
-		vfilter_res[4] = 16;
-		vfilter_res[5] = 16;
-		vfilter_res[6] = 16;
-	}
-
 	GX_SetCopyFilter(vmode->aa,vmode->sample_pattern,deflicker ? GX_TRUE : GX_FALSE,vfilter_res);
 	GX_Flush;
 

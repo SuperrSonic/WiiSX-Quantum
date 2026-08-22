@@ -534,10 +534,6 @@ void update_filter(void)
 			GX_CC_KONST,
 			GX_CC_ZERO
 		);
-		//GX_SetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
-        //GX_SetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_TEXA);
-        //GX_SetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
-        //GX_SetTevDirect(GX_TEVSTAGE0);
     }
 
     //GX_SetArray(GX_VA_POS, square, 3 * sizeof(s16));
