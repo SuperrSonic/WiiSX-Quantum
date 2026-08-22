@@ -4272,20 +4272,20 @@ void loadSettings(int argc, char *argv[])
 
 	//SuSo: DOL settings
 	if(msg_main[0] == 0x47) {
-		if(atoi(set1[12]) < 3)
-			videoLinear = atoi(set1[12]);
+		if((set1[12] - '0') < 3)
+			videoLinear = (set1[12] - '0');
 		
-		if(atoi(set2[8]) < 2)
-			deflicker = atoi(set2[8]);
+		if((set2[8] - '0') < 2)
+			deflicker = (set2[8] - '0');
 		
-		if(atoi(set3[7]) < 2)
-			useDithering = atoi(set3[7]);
+		if((set3[7] - '0') < 2)
+			useDithering = (set3[7] - '0');
 		
-		if(atoi(set4[7]) < 2)
-			spu_config.iUseReverb = atoi(set4[7]);
+		if((set4[7] - '0') < 2)
+			spu_config.iUseReverb = (set4[7] - '0');
 		
-		if(atoi(set6[5]) > 0 && atoi(set6[5]) < 10)
-			darkMask -= (darkMask * (atoi(set6[5]) * 10)) / 100;
+		if((set6[5] - '0') > 0 && (set6[5] - '0') < 10)
+			darkMask -= (darkMask * ((set6[5] - '0') * 10)) / 100;
 	}
 }
 
