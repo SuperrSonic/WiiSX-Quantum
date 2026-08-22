@@ -4278,11 +4278,11 @@ void loadSettings(int argc, char *argv[])
 		if((set2[10] - '0') < 2)
 			deflicker = (set2[10] - '0');
 		
-		if((set3[7] - '0') < 2)
+		if((set3[7] - '0') < 3)
 			useDithering = (set3[7] - '0');
 		
 		if((set4[7] - '0') < 2)
-			spu_config.iUseReverb = (set4[7] - '0');
+			spu_config.iUseReverb = reverb = (set4[7] - '0');
 		
 		//if((set5[7] - '0') < 10)
 			//spu_config.iVolume = 640 + (9 - (set5[7] - '0')) * 35;
