@@ -58,6 +58,17 @@ extern "C" {
 
 #include <psemu_plugin_defs.h>
 
+volatile char msg_main[16] = "GAME SETTINGS";
+volatile char set1[16]     = "ScaleFilter=2";
+volatile char set2[16]     = "VFilter=0";
+volatile char set3[16]     = "Dither=0";
+volatile char set4[16]     = "Reverb=1";
+volatile char set5[16]     = "Volume=1";
+volatile char set6[16]     = "Dark=0";
+volatile char set7[16]     = "UNK";
+
+unsigned darkMask = 255;
+
 #ifdef WII
 
 #define NAND_TITLE 1
@@ -4112,7 +4123,7 @@ void loadSettings(int argc, char *argv[])
 	autoSave         = 1; // Auto Save Game
 	creditsScrolling = 0; // Normal menu for now
 	dynacore         = 0; // Dynarec
-	screenMode		 = CONF_GetAspectRatio() != CONF_ASPECT_16_9 ? 0 : SCREENMODE_16x9; // Stretch FB horizontally
+	screenMode		 = CONF_GetAspectRatio() != CONF_ASPECT_16_9 ? SCREENMODE_4x3 : SCREENMODE_16x9; // Stretch FB horizontally
 	videoMode		 = Prefer240p() ? VIDEOMODE_DS : VIDEOMODE_AUTO;
 	videoWidth		 = VIDEOWIDTH_640;
 	videoLinear      = LINEAR_2x;
@@ -4257,6 +4268,25 @@ void loadSettings(int argc, char *argv[])
 	Config.SlowBoot = LoadCdBios;
 	spu_config.iVolume = 1024 - (volume * 192); //Volume="medium" in PEOPSspu
 	spu_config.iUseReverb = reverb;
+
+
+	//SuSo: DOL settings
+	if(msg_main[0] == 0x47) {
+		if(atoi(set1[12]) < 3)
+			videoLinear = atoi(set1[12]);
+		
+		if(atoi(set2[8]) < 2)
+			deflicker = atoi(set2[8]);
+		
+		if(atoi(set3[7]) < 2)
+			useDithering = atoi(set3[7]);
+		
+		if(atoi(set4[7]) < 2)
+			spu_config.iUseReverb = atoi(set4[7]);
+		
+		if(atoi(set6[5]) > 0 && atoi(set6[5]) < 10)
+			darkMask -= (darkMask * (atoi(set6[5]) * 10)) / 100;
+	}
 }
 
 void ScanPADSandReset(u32 dummy) 

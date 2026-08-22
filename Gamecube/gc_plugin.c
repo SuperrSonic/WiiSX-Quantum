@@ -49,6 +49,8 @@ extern int UseGui;
 int cdOpenCase = 0;
 int ShowPic=0;
 
+extern unsigned darkMask;
+
 void gpuShowPic() {
 	/*char Text[255];
 	gzFile f;
@@ -488,8 +490,20 @@ void update_filter(void)
         GX_SetIndTexMatrix(GX_ITM_0, indtexmtx, -7);
 
         GX_SetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLORNULL);
-        GX_SetTevKColorSel(GX_TEVSTAGE0, GX_TEV_KCSEL_K3_R);
-        GX_SetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ONE, GX_CC_TEXC, GX_CC_ZERO);
+    //    GX_SetTevKColorSel(GX_TEVSTAGE0, GX_TEV_KCSEL_K3_R);
+		
+		GXColor darkenColor = {darkMask, darkMask, darkMask, 255};
+		GX_SetTevKColor(GX_KCOLOR0, darkenColor);
+		GX_SetTevKColorSel(GX_TEVSTAGE0, GX_TEV_KCSEL_K0);
+		GX_SetTevColorIn(
+			GX_TEVSTAGE0, 
+			GX_CC_ZERO,
+			GX_CC_TEXC,
+			GX_CC_KONST,
+			GX_CC_ZERO
+		);
+		
+    //    GX_SetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ONE, GX_CC_TEXC, GX_CC_ZERO);
         GX_SetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
         GX_SetTevIndirect(GX_TEVSTAGE0, GX_INDTEXSTAGE0, GX_ITF_8, GX_ITB_STU, GX_ITM_0, GX_ITW_OFF, GX_ITW_OFF, GX_FALSE, GX_FALSE, GX_ITBA_OFF);
     }
@@ -509,6 +523,21 @@ void update_filter(void)
 
         GX_SetTevOp(GX_TEVSTAGE0, GX_REPLACE);
         GX_SetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLORNULL);
+		
+		GXColor darkenColor = {darkMask, darkMask, darkMask, 255};
+		GX_SetTevKColor(GX_KCOLOR0, darkenColor);
+		GX_SetTevKColorSel(GX_TEVSTAGE0, GX_TEV_KCSEL_K0);
+		GX_SetTevColorIn(
+			GX_TEVSTAGE0, 
+			GX_CC_ZERO,
+			GX_CC_TEXC,
+			GX_CC_KONST,
+			GX_CC_ZERO
+		);
+		//GX_SetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+        //GX_SetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_TEXA);
+        //GX_SetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+        //GX_SetTevDirect(GX_TEVSTAGE0);
     }
 
     //GX_SetArray(GX_VA_POS, square, 3 * sizeof(s16));
