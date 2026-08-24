@@ -70,6 +70,7 @@ volatile char set8[16]     = "ExtStorage=0";  // SD/USB mounting for BIOS and St
 volatile char set9[16]     = "PreferWiiPad=0";// Start with a Wii Remote
 
 unsigned darkMask = 255;
+unsigned useSave = 1;
 unsigned extStorage = 1;
 
 #ifdef WII
@@ -4296,8 +4297,11 @@ void loadSettings(int argc, char *argv[])
 		if((set6[5] - '0') > 0 && (set6[5] - '0') < 10)
 			darkMask -= (darkMask * ((set6[5] - '0') * 10)) / 100;
 		
+		if((set7[5] - '0') < 1)
+			useSave = (set7[5] - '0');
+		
 		if((set8[11] - '0') < 1)
-			extStorage = 0;
+			extStorage = (set8[11] - '0');
 		
 		// Potential settings: Rumble(broken), PreferWiiPad(meh)
 	}
@@ -4379,7 +4383,7 @@ int main(int argc, char *argv[])
 	contentPath[0x1E] = 0; //remove 'data'
 	snprintf(AutobootPath, pathLEN, "%scontent/", contentPath);
 	strncpy(AutobootROM, "00000002.app", sizeof(AutobootROM));
-	if((set7[5] - '0') > 0)
+	if(useSave)
 		createBanner(titlepath);
 	Autoboot = true;
 #endif
