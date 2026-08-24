@@ -225,6 +225,9 @@ void Func_SaveGame()
 	// TODO: No longer necessary, remove this?
 }
 
+extern unsigned extStorage;
+extern const char *title_get_path(void);
+
 #define SAVE_PATH "/wiisx/saves/"
 static unsigned int which_slot = 0;
 
@@ -233,16 +236,22 @@ void Func_LoadState()
 if(menu::MessageBox::getInstance().askMessage("Load a Save State?")) {
 	char *filename = (char*)malloc(1024);
 #ifdef HW_RVL
-	sprintf(filename, "%s%s%s.st%d",(saveStateDevice==SAVESTATEDEVICE_USB)?"usb:":"sd:",
+	
+	if(extStorage == 0) {
+		const char *titlepath;
+		titlepath = title_get_path();
+		sprintf(filename, "nand:%s/nocopy/quick.st%d", titlepath, which_slot);
+	} else
+		sprintf(filename, "%s%s%s.st%d",(saveStateDevice==SAVESTATEDEVICE_USB)?"usb:":"sd:",
 				SAVE_PATH, CdromId, which_slot);
 #else
 	sprintf(filename, "sd:%s%s.st%d", SAVE_PATH, CdromId, which_slot);
 #endif
 	PreSaveState();
 	if(LoadState(filename) == 0) {
-		menu::MessageBox::getInstance().setMessage("Save State Loaded Successfully.");
+		menu::MessageBox::getInstance().setMessage("Save State loaded successfully.");
 	} else {
-		menu::MessageBox::getInstance().setMessage("Save doesn't exist.");
+		menu::MessageBox::getInstance().setMessage("Data doesn't exist.");
 	}
 	PostSaveState();
 	free(filename);
@@ -254,16 +263,21 @@ void Func_SaveState()
 if(menu::MessageBox::getInstance().askMessage("Create a Save State?")) {
 	char *filename = (char*)malloc(1024);
 #ifdef HW_RVL
-	sprintf(filename, "%s%s%s.st%d",(saveStateDevice==SAVESTATEDEVICE_USB)?"usb:":"sd:",
+	if(extStorage == 0) {
+		const char *titlepath;
+		titlepath = title_get_path();
+		sprintf(filename, "nand:%s/nocopy/quick.st%d", titlepath, which_slot);
+	} else
+		sprintf(filename, "%s%s%s.st%d",(saveStateDevice==SAVESTATEDEVICE_USB)?"usb:":"sd:",
 				SAVE_PATH, CdromId, which_slot);
 #else
 	sprintf(filename, "sd:%s%s.st%d", SAVE_PATH, CdromId, which_slot);
 #endif
 	PreSaveState();
 	if(SaveState(filename) == 0) {
-		menu::MessageBox::getInstance().setMessage("Save State Saved Successfully.");
+		menu::MessageBox::getInstance().setMessage("Save State saved successfully.");
 	} else {
-		menu::MessageBox::getInstance().setMessage("Error Saving State.");
+		menu::MessageBox::getInstance().setMessage("Save State failed.");
 	}
 	PostSaveState();
   	free(filename);
@@ -273,7 +287,10 @@ if(menu::MessageBox::getInstance().askMessage("Create a Save State?")) {
 
 void Func_StateCycle()
 {
-	which_slot = (which_slot+1) %9;
+	if(extStorage == 0) {
+		which_slot = (which_slot+1) %4;
+	else
+		which_slot = (which_slot+1) %9;
 	FRAME_STRINGS[7][5] = which_slot + '1';
 }
 

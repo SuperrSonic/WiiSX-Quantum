@@ -59,15 +59,18 @@ extern "C" {
 #include <psemu_plugin_defs.h>
 
 volatile char msg_main[16] = "GAME SETTINGS";
-volatile char set1[16]     = "ScaleFilter=2";
-volatile char set2[16]     = "Deflicker=0";
-volatile char set3[16]     = "Dither=0";
-volatile char set4[16]     = "Reverb=1";
-volatile char set5[16]     = "Volume=1";
-volatile char set6[16]     = "Dark=0";
-volatile char set7[16]     = "UNK";
+volatile char set1[16]     = "ScaleFilter=2"; // Point(0), Bilinear(1), Area(2)
+volatile char set2[16]     = "Deflicker=0";   // Affects 480i and 480p only
+volatile char set3[16]     = "Dither=0";      // PS1, slower
+volatile char set4[16]     = "Reverb=1";      // PS1, slower
+volatile char set5[16]     = "Volume=1";      // unused
+volatile char set6[16]     = "Dark=0";        // Game dimming percentage (1-9)
+volatile char set7[16]     = "Save=1";        // Creates and enables NAND save
+volatile char set8[16]     = "ExtStorage=0";  // SD/USB mounting for BIOS and States
+volatile char set9[16]     = "PreferWiiPad=0";// Start with a Wii Remote
 
 unsigned darkMask = 255;
+unsigned extStorage = 1;
 
 #ifdef WII
 
@@ -3878,8 +3881,10 @@ static void createBanner(const char *titlepath)
 	fclose(fd);
 	
 	// Enable savestates
-	//sprintf(bannerPath, "%s/nocopy", titlepath);
-	//ISFS_CreateDir(bannerPath, 0, 3, 3, 3);
+	if((set8[11] - '0') < 1) {
+		sprintf(bannerPath, "%s/nocopy", titlepath);
+		ISFS_CreateDir(bannerPath, 0, 3, 3, 3);
+	}
 
 	sprintf(bannerPath, "nand:%s/banner.bin", titlepath);
 
@@ -4286,10 +4291,15 @@ void loadSettings(int argc, char *argv[])
 		
 		//if((set5[7] - '0') < 10)
 			//spu_config.iVolume = 640 + (9 - (set5[7] - '0')) * 35;
-		// may cause problems in the GUI
+		// Will cause problems in the GUI
 		
 		if((set6[5] - '0') > 0 && (set6[5] - '0') < 10)
 			darkMask -= (darkMask * ((set6[5] - '0') * 10)) / 100;
+		
+		if((set8[11] - '0') < 1)
+			extStorage = 0;
+		
+		// Potential settings: Rumble(broken), PreferWiiPad(meh)
 	}
 }
 
@@ -4369,7 +4379,8 @@ int main(int argc, char *argv[])
 	contentPath[0x1E] = 0; //remove 'data'
 	snprintf(AutobootPath, pathLEN, "%scontent/", contentPath);
 	strncpy(AutobootROM, "00000002.app", sizeof(AutobootROM));
-	createBanner(titlepath);
+	if((set7[5] - '0') > 0)
+		createBanner(titlepath);
 	Autoboot = true;
 #endif
 	

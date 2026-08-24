@@ -45,6 +45,8 @@ static DISC_INTERFACE* usb = &__io_usbstorage;
 static DISC_INTERFACE* dvd = &__io_wiidvd;
 static DISC_INTERFACE* carda = &__io_gcsda;
 static DISC_INTERFACE* cardb = &__io_gcsdb;
+
+extern unsigned extStorage;
 #else
 static DISC_INTERFACE* dvd = &__io_gcdvd;
 static DISC_INTERFACE* carda = &__io_gcsda;
@@ -202,6 +204,10 @@ int fileBrowser_libfat_init(fileBrowser_file* f){
 	int res = 0;
 
 #ifdef HW_RVL
+	// SuSo: No external storages
+	if(extStorage == 0)
+		return res;
+
   	if(f->name[0] == 's') {      //SD
 		if((res = fatMountSimple ("sd", frontsd))) {
 				res = 1;
