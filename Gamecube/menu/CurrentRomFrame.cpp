@@ -287,7 +287,7 @@ if(menu::MessageBox::getInstance().askMessage("Create a Save State?")) {
 
 void Func_StateCycle()
 {
-	if(extStorage == 0) {
+	if(extStorage == 0)
 		which_slot = (which_slot+1) %4;
 	else
 		which_slot = (which_slot+1) %9;
