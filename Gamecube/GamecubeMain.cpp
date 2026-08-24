@@ -58,6 +58,10 @@ extern "C" {
 
 #include <psemu_plugin_defs.h>
 
+unsigned darkMask = 255;
+unsigned extStorage = 1;
+static unsigned useSave = 1;
+
 volatile char msg_main[16] = "GAME SETTINGS";
 volatile char set1[16]     = "ScaleFilter=2"; // Point(0), Bilinear(1), Area(2)
 volatile char set2[16]     = "Deflicker=0";   // Affects 480i and 480p only
@@ -66,12 +70,9 @@ volatile char set4[16]     = "Reverb=1";      // PS1, slower
 volatile char set5[16]     = "Volume=1";      // unused
 volatile char set6[16]     = "Dark=0";        // Game dimming percentage (1-9)
 volatile char set7[16]     = "Save=1";        // Creates and enables NAND save
-volatile char set8[16]     = "ExtStorage=0";  // SD/USB mounting for BIOS and States
-volatile char set9[16]     = "PreferWiiPad=0";// Start with a Wii Remote
+volatile char set8[16]     = "ExtStorage=0";  // SD/USB mounting for BIOS and Save States
+volatile char set9[16]     = "PreferWiiPad=0";// Start with a Wii Remote instead of GC
 
-unsigned darkMask = 255;
-unsigned useSave = 1;
-unsigned extStorage = 1;
 
 #ifdef WII
 
