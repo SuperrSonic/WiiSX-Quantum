@@ -4111,14 +4111,12 @@ static bool Prefer240p()
 	return res;
 }
 
-extern "C" {
 static button_t GCbuttons[] = {
-	{  9, PAD_BUTTON_A,    0x41 },
-	{ 10, PAD_BUTTON_B,    0x42 },
-	{ 11, PAD_BUTTON_X,    0x58 },
-	{ 12, PAD_BUTTON_Y,    0x59 },
+	{  9, PAD_BUTTON_A,    "A" },
+	{ 10, PAD_BUTTON_B,    "B" },
+	{ 11, PAD_BUTTON_X,    "X" },
+	{ 12, PAD_BUTTON_Y,    "Y" },
 };
-}
 
 void loadSettings(int argc, char *argv[])
 {
