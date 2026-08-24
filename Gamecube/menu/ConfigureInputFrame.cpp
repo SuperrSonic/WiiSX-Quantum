@@ -250,6 +250,15 @@ void Func_AssignPad(int i)
 	controller_t* type = NULL;
 	switch (padType[i])
 	{
+	case PADTYPE_GAMECUBE:
+		type = &controller_GC;
+		if(forceWiiPad > 0) {
+			if (controller_Classic.available[(int)padAssign[i]])
+				type = &controller_Classic;
+			else
+				type = &controller_WiimoteNunchuk;
+		}
+		break;
 #ifdef HW_RVL
 	case PADTYPE_WII:
 		//Note: Wii expansion detection is done in InputStatusBar.cpp during MainFrame draw
@@ -259,9 +268,6 @@ void Func_AssignPad(int i)
 			type = &controller_WiimoteNunchuk;
 		break;
 #endif
-	case PADTYPE_GAMECUBE:
-		type = &controller_GC;
-		break;
 	}
 	assign_controller(i, type, (int) padAssign[i]);
 }

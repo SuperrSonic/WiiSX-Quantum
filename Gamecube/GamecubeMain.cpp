@@ -69,7 +69,7 @@ volatile char DolSettings[12][16] = {
     "Save=1",         // Creates and enables NAND save
     "ExtStorage=1",   // SD/USB mounting for BIOS and Save States
     "ForceWiiPad=0",  // Prefer Wii Remote over GameCube controller
-    "ResetBtn=0",     //- Reset button opens menu(0) or resets game(1)
+    "ResetBtn=0",     // Reset button opens menu(0) or resets game(1)
     "Rumble=0"        //- Rumble is broken
 };
 
@@ -3990,6 +3990,7 @@ char multitap1;	// Multitap in port 1, determined at runtime if we require this 
 char extStorage = 1;
 char useSave = 1;
 char forceWiiPad = 0;
+char resetBtn = 0;
 unsigned darkMask = 255;
 
 #define CONFIG_STRING_TYPE 0
@@ -4324,8 +4325,14 @@ void loadSettings(int argc, char *argv[])
 		if((DolSettings[9][12] - '0') > 0)
 			forceWiiPad = (DolSettings[9][12] - '0');
 		
+		if((DolSettings[10][9] - '0') > 0)
+			resetBtn = (DolSettings[10][9] - '0');
+		
 		// Test remapping, simplified mappings for ABXY
-		controller_GC.config_default.CRO = &GCbuttons[0];
+		controller_GC.config_default.CIR = &GCbuttons[0];
+		controller_GC.config_default.CRO = &GCbuttons[1];
+		controller_GC.config_default.SQU = &GCbuttons[2];
+		controller_GC.config_default.TRI = &GCbuttons[3];
 		
 		// Potential settings: Rumble(broken)
 	}
@@ -4335,8 +4342,17 @@ void ScanPADSandReset(u32 dummy)
 {
 //	PAD_ScanPads();
 	padNeedScan = wpadNeedScan = 1;
-	if(!((*(u32*)0xCC003000)>>16))
-	stop = 1;
+	
+	if(resetBtn) {
+		SysClose();
+		SysInit ();
+		CheckCdrom();
+  		SysReset();
+		LoadCdrom();
+	} else {
+		if(!((*(u32*)0xCC003000)>>16))
+			stop = 1;
+	}
 }
 
 #ifdef HW_RVL
