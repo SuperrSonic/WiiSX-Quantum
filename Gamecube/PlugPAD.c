@@ -113,6 +113,8 @@ void unassign_controller(int wv){
 	virtualControllers[wv].number  = -1;
 }
 
+extern char forceWiiPad;
+
 void auto_assign_controllers(void)
 {
 	//TODO: Map 5 or 8 controllers if multitaps are used.
@@ -137,7 +139,12 @@ void auto_assign_controllers(void)
 			if(w == 4) continue;
 
 			assign_controller(i, type, w);
-			padType[i] = type == &controller_GC ? PADTYPE_GAMECUBE : PADTYPE_WII;
+			
+			if(forceWiiPad)
+				padType[i] = type == &controller_GC ? PADTYPE_WII : PADTYPE_WII;
+			else
+				padType[i] = type == &controller_GC ? PADTYPE_GAMECUBE : PADTYPE_WII;
+			
 			padAssign[i] = w;
 
 			// Don't assign the next type over this one or the same controller
