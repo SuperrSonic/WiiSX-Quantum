@@ -67,9 +67,9 @@ volatile char DolSettings[12][16] = {
     "Volume=1",       // 0-4 Bigger values lower it, 0 mutes it
     "Dark=0",         // Game dimming percentage (1-9)
     "Save=1",         // Creates and enables NAND save
-    "ExtStorage=1"    // SD/USB mounting for BIOS and Save States
-    "ForceWiiPad=0"   // Prefer Wii Remote over GameCube controller
-    "ResetBtn=0"      // Reset button opens menu(0) or resets game(1)
+    "ExtStorage=1",   // SD/USB mounting for BIOS and Save States
+    "ForceWiiPad=0",  // Prefer Wii Remote over GameCube controller
+    "ResetBtn=0",     // Reset button opens menu(0) or resets game(1)
     "Rumble=0"        // Rumble is broken
 };
 
