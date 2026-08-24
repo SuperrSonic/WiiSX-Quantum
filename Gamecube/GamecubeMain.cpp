@@ -68,9 +68,9 @@ volatile char DolSettings[12][16] = {
     "Dark=0",         // Game dimming percentage (1-9)
     "Save=1",         // Creates and enables NAND save
     "ExtStorage=1",   // SD/USB mounting for BIOS and Save States
-    "ForceWiiPad=0",  //- Prefer Wii Remote over GameCube controller
+    "ForceWiiPad=0",  // Prefer Wii Remote over GameCube controller
     "ResetBtn=1",     // Reset button opens menu(0) or resets game(1)
-    "Rumble=0"        //- Rumble is broken
+    "Rumble=0"        // Input remapping
 };
 
 #ifdef WII
@@ -4117,6 +4117,22 @@ static button_t GCbuttons[] = {
 	{ 10, PAD_BUTTON_B,    "B" },
 	{ 11, PAD_BUTTON_X,    "X" },
 	{ 12, PAD_BUTTON_Y,    "Y" },
+};
+
+static button_t Wiibuttons[] = {
+	{  1, WPAD_BUTTON_UP,        "D-Up" },
+	{  2, WPAD_BUTTON_LEFT,      "D-Left" },
+	{  3, WPAD_BUTTON_RIGHT,     "D-Right" },
+	{  4, WPAD_BUTTON_DOWN,      "D-Down" },
+	{  5, WPAD_BUTTON_A,         "A" },
+	{  6, WPAD_BUTTON_B,         "B" },
+	{  7, WPAD_BUTTON_PLUS,      "+" },
+	{  8, WPAD_BUTTON_MINUS,     "-" },
+	{  9, WPAD_BUTTON_HOME,      "Home" },
+	{ 10, WPAD_BUTTON_1,         "1" },
+	{ 11, WPAD_BUTTON_2,         "2" },
+	{ 12, WPAD_NUNCHUK_BUTTON_C, "C" },
+	{ 13, WPAD_NUNCHUK_BUTTON_Z, "Z" },
 };
 
 void loadSettings(int argc, char *argv[])

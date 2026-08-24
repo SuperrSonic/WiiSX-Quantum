@@ -140,6 +140,7 @@ void auto_assign_controllers(void)
 
 			assign_controller(i, type, w);
 			
+			// SuSo: This allows the Wii Remote to override the GameCube controller
 			if(forceWiiPad)
 				padType[i] = type == &controller_GC ? PADTYPE_WII : PADTYPE_WII;
 			else
