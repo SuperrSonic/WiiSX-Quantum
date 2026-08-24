@@ -243,8 +243,6 @@ void Func_ManualSelectInput()
 	pMenuContext->getFrame(MenuContext::FRAME_CONFIGUREINPUT)->activateSubmenu(ConfigureInputFrame::SUBMENU_REINIT);
 }
 
-extern char forceWiiPad;
-
 void Func_AssignPad(int i)
 {
 	controller_t* type = NULL;
@@ -252,12 +250,6 @@ void Func_AssignPad(int i)
 	{
 	case PADTYPE_GAMECUBE:
 		type = &controller_GC;
-		if(forceWiiPad > 0) {
-			if (controller_Classic.available[(int)padAssign[i]])
-				type = &controller_Classic;
-			else
-				type = &controller_WiimoteNunchuk;
-		}
 		break;
 #ifdef HW_RVL
 	case PADTYPE_WII:
