@@ -3882,7 +3882,7 @@ static void createBanner(const char *titlepath, char useStates)
 	fclose(fd);
 	
 	// Enable savestates
-	if(useStates > 0) {
+	if(useStates) {
 		sprintf(bannerPath, "%s/nocopy", titlepath);
 		ISFS_CreateDir(bannerPath, 0, 3, 3, 3);
 	}
@@ -4397,7 +4397,7 @@ int main(int argc, char *argv[])
 	// SuSo: Need the settings now
 	loadSettings(argc, argv);
 	if(useSave)
-		createBanner(titlepath, extStorage);
+		createBanner(titlepath, !extStorage);
 	Autoboot = true;
 #else
 	loadSettings(argc, argv);
