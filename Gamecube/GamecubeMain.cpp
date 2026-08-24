@@ -58,6 +58,7 @@ extern "C" {
 
 #include <psemu_plugin_defs.h>
 
+#if 0
 volatile char msg_main[16] = "GAME SETTINGS";
 volatile char set1[16]     = "ScaleFilter=2"; // Point(0), Bilinear(1), Area(2)
 volatile char set2[16]     = "Deflicker=0";   // Affects 480i and 480p only
@@ -66,8 +67,21 @@ volatile char set4[16]     = "Reverb=1";      // PS1, slower
 volatile char set5[16]     = "Volume=1";      // unused
 volatile char set6[16]     = "Dark=0";        // Game dimming percentage (1-9)
 volatile char set7[16]     = "Save=1";        // Creates and enables NAND save
-volatile char set8[16]     = "ExtStorage=1";     // SD/USB mounting for BIOS and Save States
+volatile char set8[16]     = "ExtStorage=1";  // SD/USB mounting for BIOS and Save States
 //volatile char set9[16]     = "ForceWiiPad=0";// Start with a Wii Remote instead of GC
+#endif
+
+volatile char DolSettings[9][16] = {
+    "GAME SETTINGS",
+    "ScaleFilter=2",
+    "Deflicker=0",
+    "Dither=0",
+    "Reverb=1",
+    "Volume=1",
+    "Dark=0",
+    "Save=1",
+    "ExtStorage=1"
+};
 
 
 #ifdef WII
@@ -4277,31 +4291,31 @@ void loadSettings(int argc, char *argv[])
 	spu_config.iUseReverb = reverb;
 
 	// SuSo: DOL settings
-	if(msg_main[0] == 0x47) {
-		if((set1[12] - '0') < 3)
-			videoLinear = (set1[12] - '0');
+	if(DolSettings[0][0] == 0x47) {
+		if((DolSettings[1][12] - '0') < 3)
+			videoLinear = (DolSettings[1][12] - '0');
 		
-		if((set2[10] - '0') < 2)
-			deflicker = (set2[10] - '0');
+		if((DolSettings[2][10] - '0') < 2)
+			deflicker = (DolSettings[2][10] - '0');
 		
-		if((set3[7] - '0') < 3)
-			useDithering = (set3[7] - '0');
+		if((DolSettings[3][7] - '0') < 3)
+			useDithering = (DolSettings[3][7] - '0');
 		
-		if((set4[7] - '0') < 2)
-			spu_config.iUseReverb = reverb = (set4[7] - '0');
+		if((DolSettings[4][7] - '0') < 2)
+			spu_config.iUseReverb = reverb = (DolSettings[4][7] - '0');
 		
-		//if((set5[7] - '0') < 10)
-			//spu_config.iVolume = 640 + (9 - (set5[7] - '0')) * 35;
+		//if((DolSettings[5][7] - '0') < 10)
+			//spu_config.iVolume = 640 + (9 - (DolSettings[5][7] - '0')) * 35;
 		// Will cause problems in the GUI
 		
-		if((set6[5] - '0') > 0 && (set6[5] - '0') < 10)
-			darkMask -= (darkMask * ((set6[5] - '0') * 10)) / 100;
+		if((DolSettings[6][5] - '0') > 0 && (DolSettings[6][5] - '0') < 10)
+			darkMask -= (darkMask * ((DolSettings[6][5] - '0') * 10)) / 100;
 		
-		if((set7[5] - '0') < 1)
-			useSave = (set7[5] - '0');
+		if((DolSettings[7][5] - '0') < 1)
+			useSave = (DolSettings[7][5] - '0');
 		
-		if((set8[11] - '0') < 1)
-			extStorage = (set8[11] - '0');
+		if((DolSettings[8][11] - '0') < 1)
+			extStorage = (DolSettings[8][11] - '0');
 		
 		// Potential settings: Rumble(broken), PreferWiiPad(meh)
 	}
