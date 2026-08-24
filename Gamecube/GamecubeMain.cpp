@@ -58,31 +58,20 @@ extern "C" {
 
 #include <psemu_plugin_defs.h>
 
-#if 0
-volatile char msg_main[16] = "GAME SETTINGS";
-volatile char set1[16]     = "ScaleFilter=2"; // Point(0), Bilinear(1), Area(2)
-volatile char set2[16]     = "Deflicker=0";   // Affects 480i and 480p only
-volatile char set3[16]     = "Dither=0";      // PS1, slower
-volatile char set4[16]     = "Reverb=1";      // PS1, slower
-volatile char set5[16]     = "Volume=1";      // unused
-volatile char set6[16]     = "Dark=0";        // Game dimming percentage (1-9)
-volatile char set7[16]     = "Save=1";        // Creates and enables NAND save
-volatile char set8[16]     = "ExtStorage=1";  // SD/USB mounting for BIOS and Save States
-//volatile char set9[16]     = "ForceWiiPad=0";// Start with a Wii Remote instead of GC
-#endif
-
-volatile char DolSettings[9][16] = {
+volatile char DolSettings[12][16] = {
     "GAME SETTINGS",
-    "ScaleFilter=2",
-    "Deflicker=0",
-    "Dither=0",
-    "Reverb=1",
-    "Volume=1",
-    "Dark=0",
-    "Save=1",
-    "ExtStorage=1"
+    "ScaleFilter=2",  // Point(0), Bilinear(1), Area(2)
+    "Deflicker=0",    // Affects 480i and 480p only
+    "Dither=0",       // PS1, slower
+    "Reverb=1",       // PS1, slower
+    "Volume=1",       // 0-4 Bigger values lower it, 0 mutes it
+    "Dark=0",         // Game dimming percentage (1-9)
+    "Save=1",         // Creates and enables NAND save
+    "ExtStorage=1"    // SD/USB mounting for BIOS and Save States
+    "ForceWiiPad=0"   // Prefer Wii Remote over GameCube controller
+    "ResetBtn=0"      // Reset button opens menu(0) or resets game(1)
+    "Rumble=0"        // Rumble is broken
 };
-
 
 #ifdef WII
 
@@ -3893,7 +3882,7 @@ static void createBanner(const char *titlepath, char useStates)
 	fclose(fd);
 	
 	// Enable savestates
-	if(useStates) {
+	if(useStates > 0) {
 		sprintf(bannerPath, "%s/nocopy", titlepath);
 		ISFS_CreateDir(bannerPath, 0, 3, 3, 3);
 	}
@@ -4304,9 +4293,16 @@ void loadSettings(int argc, char *argv[])
 		if((DolSettings[4][7] - '0') < 2)
 			spu_config.iUseReverb = reverb = (DolSettings[4][7] - '0');
 		
-		//if((DolSettings[5][7] - '0') < 10)
+		if((DolSettings[5][7] - '0') < 10) {
 			//spu_config.iVolume = 640 + (9 - (DolSettings[5][7] - '0')) * 35;
-		// Will cause problems in the GUI
+			
+			if((DolSettings[5][7] - '0') == 0)
+				audioEnabled = 0;
+			else
+				spu_config.iVolume = 1024 - ((DolSettings[5][7] - '0') * 192);
+			
+			// Will cause problems in the GUI
+		}
 		
 		if((DolSettings[6][5] - '0') > 0 && (DolSettings[6][5] - '0') < 10)
 			darkMask -= (darkMask * ((DolSettings[6][5] - '0') * 10)) / 100;
@@ -4317,7 +4313,7 @@ void loadSettings(int argc, char *argv[])
 		if((DolSettings[8][11] - '0') < 1)
 			extStorage = (DolSettings[8][11] - '0');
 		
-		// Potential settings: Rumble(broken), PreferWiiPad(meh)
+		// Potential settings: Rumble(broken)
 	}
 }
 
