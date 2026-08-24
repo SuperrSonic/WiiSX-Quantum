@@ -225,7 +225,7 @@ void Func_SaveGame()
 	// TODO: No longer necessary, remove this?
 }
 
-extern unsigned extStorage;
+extern char extStorage;
 extern const char *title_get_path(void);
 
 #define SAVE_PATH "/wiisx/saves/"

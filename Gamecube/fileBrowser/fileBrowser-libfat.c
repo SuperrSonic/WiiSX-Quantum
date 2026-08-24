@@ -46,7 +46,7 @@ static DISC_INTERFACE* dvd = &__io_wiidvd;
 static DISC_INTERFACE* carda = &__io_gcsda;
 static DISC_INTERFACE* cardb = &__io_gcsdb;
 
-extern unsigned extStorage;
+extern char extStorage;
 #else
 static DISC_INTERFACE* dvd = &__io_gcdvd;
 static DISC_INTERFACE* carda = &__io_gcsda;

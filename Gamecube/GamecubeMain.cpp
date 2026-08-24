@@ -3862,7 +3862,7 @@ const int bannerTPL_length = 29312;
 #define ALIGN32(x) (((x) + 31) & ~31)
 
 // Implement save banner handling
-static void createBanner(const char *titlepath)
+static void createBanner(const char *titlepath, char useStates)
 {
 	char bannerPath[128] = {0};
 	
@@ -3879,7 +3879,7 @@ static void createBanner(const char *titlepath)
 	fclose(fd);
 	
 	// Enable savestates
-	if(extStorage) {
+	if(useStates) {
 		sprintf(bannerPath, "%s/nocopy", titlepath);
 		ISFS_CreateDir(bannerPath, 0, 3, 3, 3);
 	}
@@ -4388,7 +4388,7 @@ int main(int argc, char *argv[])
 	// SuSo: Need the settings now
 	loadSettings(argc, argv);
 	if(useSave)
-		createBanner(titlepath);
+		createBanner(titlepath, extStorage);
 	Autoboot = true;
 #else
 	loadSettings(argc, argv);
