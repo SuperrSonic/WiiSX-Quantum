@@ -251,7 +251,8 @@ int psxMemInit(void)
 	return 0;
 }
 
-extern bool Autoboot;
+//extern bool Autoboot;
+extern char AutobootROM[256];
 extern const u8 openBios[0x80000];
 
 void psxMemReset() {
@@ -264,7 +265,7 @@ void psxMemReset() {
 	Config.HLE = TRUE;
 	
 	// SuSo: for channels, just load openbios
-	if(Autoboot) {
+	if(AutobootROM[0] != 0) {
 		// This check makes it easy to disable by hex editing
 		//if(strncmp(&openBios[0x78], "OpenBIOS", 8) == 0) {
 		u32 magic = 0xFFFFFFFF;

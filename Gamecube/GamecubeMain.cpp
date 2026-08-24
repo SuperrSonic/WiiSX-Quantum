@@ -4343,13 +4343,13 @@ void ScanPADSandReset(u32 dummy)
 //	PAD_ScanPads();
 	padNeedScan = wpadNeedScan = 1;
 	
-	if(resetBtn) {
+	if(resetBtn && !menuActive) {
 		if(!((*(u32*)0xCC003000)>>16)) {
-			SysClose();
-			SysInit();
-			CheckCdrom();
+			//SysClose();
+			//SysInit();
+			//CheckCdrom();
 			SysReset();
-			LoadCdrom();
+			//LoadCdrom();
 		}
 	} else {
 		if(!((*(u32*)0xCC003000)>>16))
