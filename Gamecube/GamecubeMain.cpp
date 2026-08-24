@@ -3882,7 +3882,7 @@ static void createBanner(const char *titlepath)
 	fclose(fd);
 	
 	// Enable savestates
-	if((set8[11] - '0') < 1) {
+	if(extStorage) {
 		sprintf(bannerPath, "%s/nocopy", titlepath);
 		ISFS_CreateDir(bannerPath, 0, 3, 3, 3);
 	}
@@ -4383,12 +4383,16 @@ int main(int argc, char *argv[])
 	contentPath[0x1E] = 0; //remove 'data'
 	snprintf(AutobootPath, pathLEN, "%scontent/", contentPath);
 	strncpy(AutobootROM, "00000002.app", sizeof(AutobootROM));
+	
+	// SuSo: Need the settings now
+	loadSettings(argc, argv);
 	if(useSave)
 		createBanner(titlepath);
 	Autoboot = true;
-#endif
-	
+#else
 	loadSettings(argc, argv);
+#endif
+
 	MenuContext *menu = new MenuContext(vmode);
 	VIDEO_SetPostRetraceCallback (ScanPADSandReset);
 
