@@ -243,14 +243,13 @@ void Func_ManualSelectInput()
 	pMenuContext->getFrame(MenuContext::FRAME_CONFIGUREINPUT)->activateSubmenu(ConfigureInputFrame::SUBMENU_REINIT);
 }
 
+extern char forceWiiPad;
+
 void Func_AssignPad(int i)
 {
 	controller_t* type = NULL;
 	switch (padType[i])
 	{
-	case PADTYPE_GAMECUBE:
-		type = &controller_GC;
-		break;
 #ifdef HW_RVL
 	case PADTYPE_WII:
 		//Note: Wii expansion detection is done in InputStatusBar.cpp during MainFrame draw
@@ -260,22 +259,12 @@ void Func_AssignPad(int i)
 			type = &controller_WiimoteNunchuk;
 		break;
 #endif
+	case PADTYPE_GAMECUBE:
+		type = &controller_GC;
+		break;
 	}
 	assign_controller(i, type, (int) padAssign[i]);
 }
-
-#if 0
-void ForcePadType(int i, int cont) {
-#ifdef HW_RVL
-	padType[i] = (padType[i]+2) % cont;
-#else
-	padType[i] = (padType[i]+1) %2;
-#endif
-
-	if (padType[i]) Func_AssignPad(i);
-	else			unassign_controller(i);
-}
-#endif
 
 void Func_TogglePadType(int i) {
 #ifdef HW_RVL

@@ -400,25 +400,25 @@ controller_t controller_WiimoteNunchuk =
 	  analog_sources_wmn,
 	  sizeof(menu_combos)/sizeof(menu_combos[0]),
 	  menu_combos,
-	  { .SQU        = &buttons[2], // D Left
-	    .CRO        = &buttons[4], // D Down
-	    .CIR        = &buttons[3], // D Right
-	    .TRI        = &buttons[1], // D Up
-	    .R1         = &buttons[5],  // A
-	    .L1         = &buttons[13], // Z
-	    .R2         = &buttons[6],  // B
-	    .L2         = &buttons[12], // C
+	  { .SQU        = &buttons[13], // Z
+	    .CRO        = &buttons[5],  // A
+	    .CIR        = &buttons[12], // C
+	    .TRI        = &buttons[6],  // B
+	    .R1         = &buttons[10], // 1
+	    .L1         = &buttons[11], // 2
+	    .R2         = &buttons[10], // 1
+	    .L2         = &buttons[11], // 2
 	    .R3         = &buttons[0],  // None
 	    .L3         = &buttons[0],  // None
-	    .DL         = &buttons[0],  // None
-	    .DR         = &buttons[0],  // None
-	    .DU         = &buttons[0],  // None
-	    .DD         = &buttons[0],  // None
-	    .START      = &buttons[8],  // -
-	    .SELECT     = &buttons[7],  // +
+	    .DL         = &buttons[2],  // D Left
+	    .DR         = &buttons[3],  // D Right
+	    .DU         = &buttons[1],  // D Up
+	    .DD         = &buttons[4],  // D Down
+	    .START      = &buttons[7],  // Plus
+	    .SELECT     = &buttons[8],  // Minus
 	    .analogL    = &analog_sources_wmn[0], // Nunchuck
 	    .analogR    = &analog_sources_wmn[1], // IR
-	    .exit       = &menu_combos[0], // 1+2
+	    .exit       = &menu_combos[0], // HOME
 	    .invertedYL = 0,
 	    .invertedYR = 0,
 	  }

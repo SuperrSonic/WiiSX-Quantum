@@ -69,8 +69,8 @@ volatile char DolSettings[12][16] = {
     "Save=1",         // Creates and enables NAND save
     "ExtStorage=1",   // SD/USB mounting for BIOS and Save States
     "ForceWiiPad=0",  // Prefer Wii Remote over GameCube controller
-    "ResetBtn=0",     // Reset button opens menu(0) or resets game(1)
-    "Rumble=0"        // Rumble is broken
+   - "ResetBtn=0",     // Reset button opens menu(0) or resets game(1)
+   - "Rumble=0"        // Rumble is broken
 };
 
 #ifdef WII
@@ -3989,6 +3989,7 @@ char multitap1;	// Multitap in port 1, determined at runtime if we require this 
 
 char extStorage = 1;
 char useSave = 1;
+char forceWiiPad = 0;
 unsigned darkMask = 255;
 
 #define CONFIG_STRING_TYPE 0
@@ -4312,6 +4313,12 @@ void loadSettings(int argc, char *argv[])
 		
 		if((DolSettings[8][11] - '0') < 1)
 			extStorage = (DolSettings[8][11] - '0');
+		
+		if((DolSettings[9][12] - '0') > 0)
+			forceWiiPad = (DolSettings[9][12] - '0');
+		
+		// Test remapping
+		controller_GC.mappings.SQU = &buttons[0];
 		
 		// Potential settings: Rumble(broken)
 	}
