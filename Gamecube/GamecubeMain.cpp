@@ -69,8 +69,8 @@ volatile char DolSettings[12][16] = {
     "Save=1",         // Creates and enables NAND save
     "ExtStorage=1",   // SD/USB mounting for BIOS and Save States
     "ForceWiiPad=0",  // Prefer Wii Remote over GameCube controller
-   - "ResetBtn=0",     // Reset button opens menu(0) or resets game(1)
-   - "Rumble=0"        // Rumble is broken
+    "ResetBtn=0",     //- Reset button opens menu(0) or resets game(1)
+    "Rumble=0"        //- Rumble is broken
 };
 
 #ifdef WII
@@ -4111,6 +4111,14 @@ static bool Prefer240p()
 	return res;
 }
 
+static button_t GCbuttons[] = {
+	{  0, ~0,                                "None" },
+	{  9, PAD_BUTTON_A,                      "A" },
+	{ 10, PAD_BUTTON_B,                      "B" },
+	{ 11, PAD_BUTTON_X,                      "X" },
+	{ 12, PAD_BUTTON_Y,                      "Y" },
+};
+
 void loadSettings(int argc, char *argv[])
 {
 	// Default Settings
@@ -4317,8 +4325,8 @@ void loadSettings(int argc, char *argv[])
 		if((DolSettings[9][12] - '0') > 0)
 			forceWiiPad = (DolSettings[9][12] - '0');
 		
-		// Test remapping
-		controller_GC.mappings.SQU = &buttons[0];
+		// Test remapping, simplified mappings for ABXY
+		controller_GC.config_default.CRO = &GCbuttons[0];
 		
 		// Potential settings: Rumble(broken)
 	}
