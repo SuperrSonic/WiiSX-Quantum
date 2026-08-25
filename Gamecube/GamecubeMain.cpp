@@ -58,7 +58,7 @@ extern "C" {
 
 #include <psemu_plugin_defs.h>
 
-volatile char DolSettings[25][16] = {
+volatile char DolSettings[26][16] = {
     "GAME SETTINGS",
     "ScaleFilter=2",  // Point(0), Bilinear(1), Area(2)
     "Deflicker=0",    // Affects 480i and 480p only
@@ -83,7 +83,8 @@ volatile char DolSettings[25][16] = {
     "Wii_DOWN=R",     // Wii D-pad
     "Wii_LEFT=U",     // Wii D-pad
     "Wii_RIGHT=D",    // Wii D-pad
-    "Analog=0"        // Force analog sticks
+    "Analog=0",       // PS1 force analog sticks, otherwise left stick mirrors d-pad
+	"PowerBtn=0"      // Pressing it opens the menu(0) or turns off(1) no playlog
 };
 
 #ifdef WII
@@ -4005,6 +4006,7 @@ char useSave = 1;
 char forceWiiPad = 0;
 char resetBtn = 1;
 char forceAnalog = 0;
+char shutdownBtn = 0;
 unsigned darkMask = 255;
 
 #define CONFIG_STRING_TYPE 0
@@ -4386,6 +4388,9 @@ void loadSettings(int argc, char *argv[])
 			in_type[3] = PSE_PAD_TYPE_ANALOGPAD;
 		}
 		
+		if((DolSettings[25][9] - '0') > 0) {
+			shutdownBtn = (DolSettings[25][9] - '0');
+		
 		// Input remap enabler
 		if(DolSettings[11][0] == 0x49) {
 			if((DolSettings[12][10]) > 0)
@@ -4441,7 +4446,8 @@ void ShutdownWii()
 	// Update message board time
 	//Playlog_Exit();
 	
-	shutdown = 1;
+	if(shutdownBtn)
+		shutdown = 1;
 	stop = 1;
 	
 	//SYS_ResetSystem(SYS_RETURNTOMENU,0,0);
