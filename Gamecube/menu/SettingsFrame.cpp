@@ -1234,15 +1234,24 @@ void Func_ConfigureButtons()
 	pMenuContext->setActiveFrame(MenuContext::FRAME_CONFIGUREBUTTONS,ConfigureButtonsFrame::SUBMENU_PSX_PADNONE);
 }
 
+extern char forceAnalog;
+
 void Func_PadType(int btnId, int padNum, int type, int lblId)
 {
 	SelectBtnInGroup(btnId, lblId);
 	in_type[padNum] = type;
+	
+	// SuSo: Not the best way to do this...
+	if(type == PSE_PAD_TYPE_ANALOGPAD)
+		forceAnalog = 1;
+	else
+		forceAnalog = 0;
 }
 
 void Func_Pad1TypeStandard()
 {
 	Func_PadType(BTN_PAD1_STANDARD, 0, PSE_PAD_TYPE_STANDARD, LBL_INPUT_CONT1_TYPE);
+	
 }
 
 void Func_Pad2TypeStandard()
