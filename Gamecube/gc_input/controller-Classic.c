@@ -102,6 +102,7 @@ static button_t menu_combos[] = {
 	{ 2, CLASSIC_CTRL_BUTTON_HOME, "Home" },
 };
 
+extern char forceAnalog;
 
 static unsigned int getButtons(classic_ctrl_t* controller)
 {
@@ -111,10 +112,17 @@ static unsigned int getButtons(classic_ctrl_t* controller)
 	s8 substickX   = getStickValue(&controller->rjs, STICK_X, 7);
 	s8 substickY   = getStickValue(&controller->rjs, STICK_Y, 7);
 	
-	if(stickX    < -3) b |= L_STICK_L;
-	if(stickX    >  3) b |= L_STICK_R;
-	if(stickY    >  3) b |= L_STICK_U;
-	if(stickY    < -3) b |= L_STICK_D;
+	if(forceAnalog) {
+		if(stickX    < -3) b |= L_STICK_L;
+		if(stickX    >  3) b |= L_STICK_R;
+		if(stickY    >  3) b |= L_STICK_U;
+		if(stickY    < -3) b |= L_STICK_D;
+	} else {
+		if(stickX    < -3) b |= CLASSIC_CTRL_BUTTON_LEFT;
+		if(stickX    >  3) b |= CLASSIC_CTRL_BUTTON_RIGHT;
+		if(stickY    >  3) b |= CLASSIC_CTRL_BUTTON_UP;
+		if(stickY    < -3) b |= CLASSIC_CTRL_BUTTON_DOWN;
+	}
 	
 	if(substickX < -3) b |= R_STICK_L;
 	if(substickX >  3) b |= R_STICK_R;

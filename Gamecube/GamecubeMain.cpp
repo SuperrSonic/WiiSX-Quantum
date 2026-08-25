@@ -58,7 +58,7 @@ extern "C" {
 
 #include <psemu_plugin_defs.h>
 
-volatile char DolSettings[24][16] = {
+volatile char DolSettings[25][16] = {
     "GAME SETTINGS",
     "ScaleFilter=2",  // Point(0), Bilinear(1), Area(2)
     "Deflicker=0",    // Affects 480i and 480p only
@@ -82,7 +82,8 @@ volatile char DolSettings[24][16] = {
     "Wii_UP=L",       // Wii D-pad
     "Wii_DOWN=R",     // Wii D-pad
     "Wii_LEFT=U",     // Wii D-pad
-    "Wii_RIGHT=D"     // Wii D-pad
+    "Wii_RIGHT=D",    // Wii D-pad
+    "Analog=0"        // Force analog sticks
 };
 
 #ifdef WII
@@ -4003,6 +4004,7 @@ char extStorage = 1;
 char useSave = 1;
 char forceWiiPad = 0;
 char resetBtn = 1;
+char forceAnalog = 0;
 unsigned darkMask = 255;
 
 #define CONFIG_STRING_TYPE 0
@@ -4375,11 +4377,14 @@ void loadSettings(int argc, char *argv[])
 		if((DolSettings[10][9] - '0') < 1)
 			resetBtn = (DolSettings[10][9] - '0');
 		
-		// Test remapping, simplified mappings for ABXY
-	//	controller_GC.config_default.CIR = &GCbuttons[0];
-	//	controller_GC.config_default.CRO = &GCbuttons[1];
-	//	controller_GC.config_default.SQU = &GCbuttons[2];
-	//	controller_GC.config_default.TRI = &GCbuttons[3];
+		if((DolSettings[24][7] - '0') > 0) {
+			forceAnalog = (DolSettings[24][7] - '0');
+			
+			in_type[0] = PSE_PAD_TYPE_ANALOGPAD;
+			in_type[1] = PSE_PAD_TYPE_ANALOGPAD;
+			in_type[2] = PSE_PAD_TYPE_ANALOGPAD;
+			in_type[3] = PSE_PAD_TYPE_ANALOGPAD;
+		}
 		
 		// Input remap enabler
 		if(DolSettings[11][0] == 0x49) {

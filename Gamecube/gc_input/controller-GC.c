@@ -88,6 +88,8 @@ static button_t menu_combos[] = {
 
 u32 gc_connected;
 
+extern char forceAnalog;
+
 static unsigned int getButtons(int Control, int type)
 {
 	unsigned int b = PAD_ButtonsHeld(Control);
@@ -96,7 +98,8 @@ static unsigned int getButtons(int Control, int type)
 	s8 substickX   = PAD_SubStickX(Control);
 	s8 substickY   = PAD_SubStickY(Control);
 	
-	if(type == 0) {
+	//if(type == 0) {
+	if(forceAnalog) {
 		if(stickX    < -38) b |= ANALOG_L;
 		if(stickX    >  38) b |= ANALOG_R;
 		if(stickY    >  38) b |= ANALOG_U;
@@ -112,29 +115,6 @@ static unsigned int getButtons(int Control, int type)
 	if(substickX >  38) b |= C_STICK_R;
 	if(substickY >  38) b |= C_STICK_U;
 	if(substickY <  38) b |= C_STICK_D;
-	
-	if(!(b & PAD_TRIGGER_Z)) b |= PAD_TRIGGER_Z_UP;
-
-	return b;
-}
-
-static unsigned int getButtonsEmu(int Control)
-{
-	unsigned int b = PAD_ButtonsHeld(Control);
-	s8 stickX      = PAD_StickX(Control);
-	s8 stickY      = PAD_StickY(Control);
-	s8 substickX   = PAD_SubStickX(Control);
-	s8 substickY   = PAD_SubStickY(Control);
-	
-	if(stickX    < -38) b |= PAD_BUTTON_LEFT;
-	if(stickX    >  38) b |= PAD_BUTTON_RIGHT;
-	if(stickY    >  38) b |= PAD_BUTTON_UP;
-	if(stickY    < -38) b |= PAD_BUTTON_DOWN;
-
-	if(substickX < -38) b |= C_STICK_L;
-	if(substickX >  38) b |= C_STICK_R;
-	if(substickY >  38) b |= C_STICK_U;
-	if(substickY < -38) b |= C_STICK_D;
 	
 	if(!(b & PAD_TRIGGER_Z)) b |= PAD_TRIGGER_Z_UP;
 
