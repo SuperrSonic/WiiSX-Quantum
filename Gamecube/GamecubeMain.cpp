@@ -76,8 +76,8 @@ volatile char DolSettings[24][16] = {
     "GC_SQUARE=B",    // GC 3
     "GC_TRIANGLE=Y",  // GC 4
     "Wii_CIRCLE=2",   // Wii 1
-    "Wii_CROSS=1",    // Wii 2
-    "Wii_SQUARE=B",   // Wii 3
+    "Wii_CROSS=B",    // Wii 2
+    "Wii_SQUARE=1",   // Wii 3
     "Wii_TRIANGLE=A", // Wii 4
     "Wii_UP=L",       // Wii D-pad
     "Wii_DOWN=R",     // Wii D-pad
@@ -4404,13 +4404,13 @@ void loadSettings(int argc, char *argv[])
 			
 			// Wii AB12
 			if((DolSettings[20][7]) > 0)
-				controller_Wiimote.config_default.DL = &Wiibuttons[getIndex2(DolSettings[20][7])];
+				controller_Wiimote.config_default.DU = &Wiibuttons[getIndex2(DolSettings[20][7])];
 			if((DolSettings[21][9]) > 0)
-				controller_Wiimote.config_default.DR = &Wiibuttons[getIndex2(DolSettings[21][9])];
+				controller_Wiimote.config_default.DD = &Wiibuttons[getIndex2(DolSettings[21][9])];
 			if((DolSettings[22][9]) > 0)
-				controller_Wiimote.config_default.DD = &Wiibuttons[getIndex2(DolSettings[22][9])];
+				controller_Wiimote.config_default.DL = &Wiibuttons[getIndex2(DolSettings[22][9])];
 			if((DolSettings[23][10]) > 0)
-				controller_Wiimote.config_default.DU = &Wiibuttons[getIndex2(DolSettings[23][10])];
+				controller_Wiimote.config_default.DR = &Wiibuttons[getIndex2(DolSettings[23][10])];
 		}
 	}
 }
