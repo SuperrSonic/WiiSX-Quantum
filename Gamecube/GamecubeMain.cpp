@@ -75,14 +75,14 @@ volatile char DolSettings[24][16] = {
     "GC_CROSS=A",     // GC 2
     "GC_SQUARE=B",    // GC 3
     "GC_TRIANGLE=Y",  // GC 4
-    "Wii_CIRCLE=A",   // Wii 1
-    "Wii_CROSS=B",    // Wii 2
-    "Wii_SQUARE=1",   // Wii 3
-    "Wii_TRIANGLE=2", // Wii 4
-    "Wii_UP=2",       // Wii D-pad
-    "Wii_DOWN=2",     // Wii D-pad
-    "Wii_LEFT=2",     // Wii D-pad
-    "Wii_RIGHT=2"     // Wii D-pad
+    "Wii_CIRCLE=2",   // Wii 1
+    "Wii_CROSS=1",    // Wii 2
+    "Wii_SQUARE=B",   // Wii 3
+    "Wii_TRIANGLE=A", // Wii 4
+    "Wii_UP=L",       // Wii D-pad
+    "Wii_DOWN=R",     // Wii D-pad
+    "Wii_LEFT=U",     // Wii D-pad
+    "Wii_RIGHT=D"     // Wii D-pad
 };
 
 #ifdef WII
@@ -4396,21 +4396,21 @@ void loadSettings(int argc, char *argv[])
 			if((DolSettings[16][11]) > 0)
 				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[16][11])];
 			if((DolSettings[17][10]) > 0)
-				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[17][10])];
+				controller_Wiimote.config_default.CRO = &Wiibuttons[getIndex2(DolSettings[17][10])];
 			if((DolSettings[18][11]) > 0)
-				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[18][11])];
+				controller_Wiimote.config_default.SQU = &Wiibuttons[getIndex2(DolSettings[18][11])];
 			if((DolSettings[19][13]) > 0)
-				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[19][13])];
+				controller_Wiimote.config_default.TRI = &Wiibuttons[getIndex2(DolSettings[19][13])];
 			
 			// Wii AB12
 			if((DolSettings[20][7]) > 0)
-				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[20][7])];
+				controller_Wiimote.config_default.DL = &Wiibuttons[getIndex2(DolSettings[20][7])];
 			if((DolSettings[21][9]) > 0)
-				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[21][9])];
+				controller_Wiimote.config_default.DR = &Wiibuttons[getIndex2(DolSettings[21][9])];
 			if((DolSettings[22][9]) > 0)
-				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[22][9])];
+				controller_Wiimote.config_default.DD = &Wiibuttons[getIndex2(DolSettings[22][9])];
 			if((DolSettings[23][10]) > 0)
-				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[23][10])];
+				controller_Wiimote.config_default.DU = &Wiibuttons[getIndex2(DolSettings[23][10])];
 		}
 	}
 }
