@@ -400,9 +400,9 @@ LabelResources RES_LBL[LABEL_GROUPS_END] =
 	{LBL_INPUT_CONT2_TYPE, "PAD2"},
 	{LBL_INPUT_CONT3_TYPE, "PAD3"},
 	{LBL_INPUT_CONT4_TYPE, "PAD4"},
-	{LBL_INPUT_RUMBLE, "Disable Rumble"},
-	{LBL_INPUT_SAVE, "Save Button Configs"},
-	{LBL_INPUT_AUTOLOAD, "Auto Load Slot:"},
+//	{LBL_INPUT_RUMBLE, "Disable Rumble"},
+//	{LBL_INPUT_SAVE, "Save Button Configs"},
+//	{LBL_INPUT_AUTOLOAD, "Auto Load Slot:"},
 	// Audio
 	{LBL_AUDIO_DISABLE, "Disable Audio"},
 	{LBL_AUDIO_REVERB, "Disable Reverb"},
