@@ -58,7 +58,7 @@ extern "C" {
 
 #include <psemu_plugin_defs.h>
 
-volatile char DolSettings[12][16] = {
+volatile char DolSettings[24][16] = {
     "GAME SETTINGS",
     "ScaleFilter=2",  // Point(0), Bilinear(1), Area(2)
     "Deflicker=0",    // Affects 480i and 480p only
@@ -67,10 +67,22 @@ volatile char DolSettings[12][16] = {
     "Volume=1",       // 0-4 Bigger values lower it, 0 mutes it
     "Dark=0",         // Game dimming percentage (1-9)
     "Save=1",         // Creates and enables NAND save
-    "ExtStorage=1",   // SD/USB mounting for BIOS and Save States
+    "ExtStorage=1",   // SD/USB mounting Save States
     "ForceWiiPad=0",  // Prefer Wii Remote over GameCube controller
     "ResetBtn=1",     // Reset button opens menu(0) or resets game(1)
-    "Rumble=0"        // Input remapping
+    "INPUT SETTINGS", // Input
+    "GC_CIRCLE=X",    // GC 1
+    "GC_CROSS=A",     // GC 2
+    "GC_SQUARE=B",    // GC 3
+    "GC_TRIANGLE=Y",  // GC 4
+    "Wii_CIRCLE=A",   // Wii 1
+    "Wii_CROSS=B",    // Wii 2
+    "Wii_SQUARE=1",   // Wii 3
+    "Wii_TRIANGLE=2", // Wii 4
+    "Wii_UP=2",       // Wii D-pad
+    "Wii_DOWN=2",     // Wii D-pad
+    "Wii_LEFT=2",     // Wii D-pad
+    "Wii_RIGHT=2"     // Wii D-pad
 };
 
 #ifdef WII
@@ -4112,6 +4124,30 @@ static bool Prefer240p()
 	return res;
 }
 
+static int getIndex(char button) {
+    switch (button) {
+        case 'A': return 0;
+        case 'B': return 1;
+        case 'X': return 2;
+        case 'Y': return 3;
+        default:  return 0;
+    }
+}
+
+static int getIndex2(char button) {
+    switch (button) {
+        case 'U': return 0;
+        case 'D': return 1;
+        case 'L': return 2;
+        case 'R': return 3;
+        case 'A': return 4;
+        case 'B': return 5;
+        case '1': return 6;
+        case '2': return 7;
+        default:  return 0;
+    }
+}
+
 static button_t GCbuttons[] = {
 	{  9, PAD_BUTTON_A,    "A" },
 	{ 10, PAD_BUTTON_B,    "B" },
@@ -4121,18 +4157,13 @@ static button_t GCbuttons[] = {
 
 static button_t Wiibuttons[] = {
 	{  1, WPAD_BUTTON_UP,        "D-Up" },
+	{  4, WPAD_BUTTON_DOWN,      "D-Down" },
 	{  2, WPAD_BUTTON_LEFT,      "D-Left" },
 	{  3, WPAD_BUTTON_RIGHT,     "D-Right" },
-	{  4, WPAD_BUTTON_DOWN,      "D-Down" },
 	{  5, WPAD_BUTTON_A,         "A" },
 	{  6, WPAD_BUTTON_B,         "B" },
-	{  7, WPAD_BUTTON_PLUS,      "+" },
-	{  8, WPAD_BUTTON_MINUS,     "-" },
-	{  9, WPAD_BUTTON_HOME,      "Home" },
 	{ 10, WPAD_BUTTON_1,         "1" },
 	{ 11, WPAD_BUTTON_2,         "2" },
-	{ 12, WPAD_NUNCHUK_BUTTON_C, "C" },
-	{ 13, WPAD_NUNCHUK_BUTTON_Z, "Z" },
 };
 
 void loadSettings(int argc, char *argv[])
@@ -4350,8 +4381,37 @@ void loadSettings(int argc, char *argv[])
 	//	controller_GC.config_default.SQU = &GCbuttons[2];
 	//	controller_GC.config_default.TRI = &GCbuttons[3];
 		
-		// TODO: ABXY remap for Wii Remote and GC
-		
+		// Input remap enabler
+		if(DolSettings[11][0] == 0x49) {
+			if((DolSettings[12][10]) > 0)
+				controller_GC.config_default.CIR = &GCbuttons[getIndex(DolSettings[12][10])];
+			if((DolSettings[13][9]) > 0)
+				controller_GC.config_default.CRO = &GCbuttons[getIndex(DolSettings[13][9])];
+			if((DolSettings[14][10]) > 0)
+				controller_GC.config_default.SQU = &GCbuttons[getIndex(DolSettings[14][10])];
+			if((DolSettings[15][12]) > 0)
+				controller_GC.config_default.TRI = &GCbuttons[getIndex(DolSettings[15][12])];
+			
+			// Wii D-Pad
+			if((DolSettings[16][11]) > 0)
+				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[16][11])];
+			if((DolSettings[17][10]) > 0)
+				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[17][10])];
+			if((DolSettings[18][11]) > 0)
+				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[18][11])];
+			if((DolSettings[19][13]) > 0)
+				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[19][13])];
+			
+			// Wii AB12
+			if((DolSettings[20][7]) > 0)
+				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[20][7])];
+			if((DolSettings[21][9]) > 0)
+				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[21][9])];
+			if((DolSettings[22][9]) > 0)
+				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[22][9])];
+			if((DolSettings[23][10]) > 0)
+				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[23][10])];
+		}
 	}
 }
 
