@@ -4388,7 +4388,7 @@ void loadSettings(int argc, char *argv[])
 			in_type[3] = PSE_PAD_TYPE_ANALOGPAD;
 		}
 		
-		if((DolSettings[25][9] - '0') > 0) {
+		if((DolSettings[25][9] - '0') > 0)
 			shutdownBtn = (DolSettings[25][9] - '0');
 		
 		// Input remap enabler
