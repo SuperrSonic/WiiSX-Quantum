@@ -3673,11 +3673,13 @@ int main(int argc, char *argv[])
 	
 #ifdef NAND_TITLE
 	ISFS_Initialize();
-	IOSPATCH_Apply();
+
+	int isCrash = 0;
+	isCrash = IOSPATCH_Apply();
+	if(isCrash > 0)
+		sleep(10);
+
 	title_init();
-	
-	sleep(10);
-	
 	ISFS_Mount(0);
 
 	const char *titlepath;
