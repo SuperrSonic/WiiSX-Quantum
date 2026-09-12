@@ -3673,12 +3673,14 @@ int main(int argc, char *argv[])
 	
 #ifdef NAND_TITLE
 
-	sleep(10);
+	
 
 	ISFS_Initialize();
 	IOSPATCH_Apply();
 	title_init();
 	ISFS_Mount(0);
+	
+	sleep(10);
 	
 	const char *titlepath;
 	titlepath = title_get_path(); //should always be 29 characters
