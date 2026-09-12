@@ -92,6 +92,12 @@ volatile char DolSettings[26][16] = {
 //#define NAND_TITLE 1
 #undef NAND_TITLE
 
+#ifndef NAND_TITLE
+const char *title_get_path(void) {
+	return NULL;
+}
+#endif
+
 #define ALIGN32(x) (((x) + 31) & ~31)
 
 #ifdef NAND_TITLE
