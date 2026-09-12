@@ -3693,10 +3693,12 @@ int main(int argc, char *argv[])
 
 	// This channel stuff seems useless, but setting the TID
 	// is useful for doing restarts
+#if 0
 	u32 *titleLaunched = (u32 *)0x8000315C;
 	u32 *isChannel = (u32 *)0x80003184;
 	*titleLaunched = 0x80ADBEEF;
 	*isChannel = 0x81000000;
+#endif
 
 	u64 curTID = 0;
 	ES_GetTitleID(&curTID); // ok if it fails
