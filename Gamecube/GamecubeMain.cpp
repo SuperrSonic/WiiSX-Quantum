@@ -89,8 +89,8 @@ volatile char DolSettings[26][16] = {
 
 #ifdef WII
 
-#define NAND_TITLE 1
-//#undef NAND_TITLE
+//#define NAND_TITLE 1
+#undef NAND_TITLE
 
 #ifdef NAND_TITLE
 
