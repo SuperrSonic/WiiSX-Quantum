@@ -3672,11 +3672,14 @@ int main(int argc, char *argv[])
 	//strncpy(AutobootROM, "PRLR.cue", sizeof(AutobootROM));
 	
 #ifdef NAND_TITLE
+
+	sleep(10);
+
 	ISFS_Initialize();
 	IOSPATCH_Apply();
 	title_init();
 	ISFS_Mount(0);
-#if 0
+	
 	const char *titlepath;
 	titlepath = title_get_path(); //should always be 29 characters
 	char contentPath[pathLEN] = {0};
@@ -3684,12 +3687,24 @@ int main(int argc, char *argv[])
 	contentPath[0x1E] = 0; //remove 'data'
 	snprintf(AutobootPath, pathLEN, "%scontent/", contentPath);
 	strncpy(AutobootROM, "00000002.app", sizeof(AutobootROM));
-#endif
+	
 	// SuSo: Need the settings now
 	loadSettings(argc, argv);
-//	if(useSave)
-//		createBanner(titlepath, !extStorage);
-//	Autoboot = true;
+	if(useSave)
+		createBanner(titlepath, !extStorage);
+	Autoboot = true;
+
+	// This channel stuff seems useless, but setting the TID
+	// is useful for doing restarts
+	u32 *titleLaunched = (u32 *)0x8000315C;
+	u32 *isChannel = (u32 *)0x80003184;
+	*titleLaunched = 0x80ADBEEF;
+	*isChannel = 0x81000000;
+	
+	u64 curTID = 0;
+	ES_GetTitleID(&curTID); // ok if it fails
+	u32 *posTID = (u32*)0x80003180;
+	*posTID = curTID;
 #else
 	loadSettings(argc, argv);
 #endif
