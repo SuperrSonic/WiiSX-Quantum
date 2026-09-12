@@ -3676,7 +3676,7 @@ int main(int argc, char *argv[])
 	IOSPATCH_Apply();
 	title_init();
 	ISFS_Mount(0);
-	
+#if 0
 	const char *titlepath;
 	titlepath = title_get_path(); //should always be 29 characters
 	char contentPath[pathLEN] = {0};
@@ -3684,14 +3684,12 @@ int main(int argc, char *argv[])
 	contentPath[0x1E] = 0; //remove 'data'
 	snprintf(AutobootPath, pathLEN, "%scontent/", contentPath);
 	strncpy(AutobootROM, "00000002.app", sizeof(AutobootROM));
-	
+#endif
 	// SuSo: Need the settings now
 	loadSettings(argc, argv);
-	if(useSave)
-		createBanner(titlepath, !extStorage);
-	Autoboot = true;
-	
-	sleep(4);
+//	if(useSave)
+//		createBanner(titlepath, !extStorage);
+//	Autoboot = true;
 #else
 	loadSettings(argc, argv);
 #endif
