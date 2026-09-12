@@ -58,7 +58,8 @@ extern "C" {
 
 #include <psemu_plugin_defs.h>
 
-volatile char DolSettings[26][16] = {
+//volatile char DolSettings[26][16] __attribute__((aligned(16))) = {
+alignas(16) volatile char DolSettings[26][16] = {
     "GAME SETTINGS",
     "ScaleFilter=2",  // Point(0), Bilinear(1), Area(2)
     "Deflicker=0",    // Affects 480i and 480p only
@@ -3693,12 +3694,10 @@ int main(int argc, char *argv[])
 
 	// This channel stuff seems useless, but setting the TID
 	// is useful for doing restarts
-#if 0
 	u32 *titleLaunched = (u32 *)0x8000315C;
 	u32 *isChannel = (u32 *)0x80003184;
 	*titleLaunched = 0x80ADBEEF;
 	*isChannel = 0x81000000;
-#endif
 
 	u64 curTID = 0;
 	ES_GetTitleID(&curTID); // ok if it fails
