@@ -3674,10 +3674,10 @@ int main(int argc, char *argv[])
 #ifdef NAND_TITLE
 	ISFS_Initialize();
 	IOSPATCH_Apply();
+	title_init();
 	
 	sleep(10);
 	
-	title_init();
 	ISFS_Mount(0);
 
 	const char *titlepath;
