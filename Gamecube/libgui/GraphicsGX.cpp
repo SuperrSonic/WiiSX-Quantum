@@ -48,7 +48,7 @@ Graphics::Graphics(GXRModeObj *rmode)
 #endif
 	VIDEO_Init();
 	
-	VIDEO_SetBlack(GX_TRUE);
+//	VIDEO_SetBlack(GX_TRUE);
 
 	//check pal
 	bool isPAL = false;

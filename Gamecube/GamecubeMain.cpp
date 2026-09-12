@@ -89,8 +89,8 @@ volatile char DolSettings[26][16] = {
 
 #ifdef WII
 
-//#define NAND_TITLE 1
-#undef NAND_TITLE
+#define NAND_TITLE 1
+//#undef NAND_TITLE
 
 #ifndef NAND_TITLE
 const char *title_get_path(void) {
@@ -102,6 +102,8 @@ const char *title_get_path(void) {
 
 #ifdef NAND_TITLE
 
+#include <ogc/machine/processor.h>
+
 #define pathLEN 128
 
 #define HAVE_AHBPROT ((*(vu32*)0xcd800064 == 0xFFFFFFFF) ? 1 : 0)
@@ -109,10 +111,6 @@ const char *title_get_path(void) {
 
 static void disable_memory_protection() {
     write32(MEM2_PROT, read32(MEM2_PROT) & 0x0000FFFF);
-	
-	// Do this manually because there's a conflict with processor.h
-	//u32* MEM_PRT = (u32*)0xD8B420A;
-	//*MEM_PRT &= 0xFFFF;
 }
 
 static u32 apply_patch(char *name, const u8 *old, u32 old_size, const u8 *patch, u32 patch_size, u32 patch_offset) {
@@ -3488,10 +3486,12 @@ void loadSettings(int argc, char *argv[])
 #endif
 #ifdef HW_RVL
 	// Handle options passed in through arguments
+#ifndef NAND_TITLE
 	int i;
 	for(i=1; i<argc; ++i){
 		handleConfigPair(argv[i]);
 	}
+#endif
 #endif
 
 	//Test for Bios file
@@ -3658,12 +3658,14 @@ int main(int argc, char *argv[])
 #else
 	VM_Init(ARAM_SIZE, MRAM_BACKING);		// Setup Virtual Memory with the entire ARAM
 #endif
+#ifndef NAND_TITLE
 	if(argc > 2 && argv[1] != NULL && argv[2] != NULL)
 	{
 		Autoboot = true;
 		strncpy(AutobootPath, argv[1], sizeof(AutobootPath));
 		strncpy(AutobootROM, argv[2], sizeof(AutobootROM));
 	}
+#endif
 
 	//Autoboot = true;
 	//strncpy(AutobootPath, "sd:/wiisx/isos/", sizeof(AutobootPath));
@@ -3688,6 +3690,8 @@ int main(int argc, char *argv[])
 	if(useSave)
 		createBanner(titlepath, !extStorage);
 	Autoboot = true;
+	
+	sleep(4);
 #else
 	loadSettings(argc, argv);
 #endif
