@@ -113,7 +113,7 @@ static void disable_memory_protection() {
     write32(MEM2_PROT, read32(MEM2_PROT) & 0x0000FFFF);
 }
 
-static u32 apply_patch(char *name, const u8 *old, u32 old_size, const u8 *patch, u32 patch_size, u32 patch_offset) {
+static u32 apply_patch(const char *name, const u8 *old, u32 old_size, const u8 *patch, u32 patch_size, u32 patch_offset) {
     u8 *ptr = (u8 *)0x93400000;
     u32 found = 0;
     u8 *location = NULL;
@@ -3672,16 +3672,14 @@ int main(int argc, char *argv[])
 	//strncpy(AutobootROM, "PRLR.cue", sizeof(AutobootROM));
 	
 #ifdef NAND_TITLE
-
-	
-
 	ISFS_Initialize();
 	IOSPATCH_Apply();
-	title_init();
-	ISFS_Mount(0);
 	
 	sleep(10);
 	
+	title_init();
+	ISFS_Mount(0);
+
 	const char *titlepath;
 	titlepath = title_get_path(); //should always be 29 characters
 	char contentPath[pathLEN] = {0};
@@ -3702,7 +3700,7 @@ int main(int argc, char *argv[])
 	u32 *isChannel = (u32 *)0x80003184;
 	*titleLaunched = 0x80ADBEEF;
 	*isChannel = 0x81000000;
-	
+
 	u64 curTID = 0;
 	ES_GetTitleID(&curTID); // ok if it fails
 	u32 *posTID = (u32*)0x80003180;
