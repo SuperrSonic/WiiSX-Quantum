@@ -92,6 +92,8 @@ volatile char DolSettings[26][16] = {
 //#define NAND_TITLE 1
 #undef NAND_TITLE
 
+#define ALIGN32(x) (((x) + 31) & ~31)
+
 #ifdef NAND_TITLE
 
 #define pathLEN 128
@@ -3042,8 +3044,6 @@ const uint8_t bannerTPL[29312] = {
 };
 
 const int bannerTPL_length = 29312;
-
-#define ALIGN32(x) (((x) + 31) & ~31)
 
 // Implement save banner handling
 static void createBanner(const char *titlepath, char useStates)
