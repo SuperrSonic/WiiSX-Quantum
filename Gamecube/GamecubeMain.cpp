@@ -271,6 +271,11 @@ static void title_init(void) {
 	title_get_ngid();
 	title_get_title_path();
 	
+	if (HAVE_AHBPROT)
+		sleep(20);
+	else
+		sleep(5);
+	
 	// This allows isfs.c to set the correct permissions
 	// so saves can be copied by Data Management.
 	// This doesn't solve the issue of needing NAND access patched
