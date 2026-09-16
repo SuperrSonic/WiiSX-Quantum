@@ -235,7 +235,7 @@ static bool is_vwii(void) {
 }
 
 static fstats __st ATTRIBUTE_ALIGN(32);
-u32 ownerID = 0;
+static u32 ownerID = 0;
 
 static void get_uid(void) {
 	s32 fd = -1;
@@ -522,8 +522,6 @@ static void stat_entry(DIR_ENTRY *entry, struct stat *st)
 	st->st_spare4[0] = 0;
 	st->st_spare4[1] = 0;
 }
-
-extern u32 ownerID;
 
 static int _ISFS_open_r(struct _reent *r, void *fileStruct, const char *path, int flags, int mode) {
 	FILE_STRUCT *file = (FILE_STRUCT *)fileStruct;
@@ -3711,10 +3709,6 @@ int main(int argc, char *argv[])
 #ifndef WII
 	DVD_Init();
 #endif
-
-// TEST DOL
-sleep(10);
-return 0;
 
 #ifdef DEBUGON
 	//DEBUG_Init(GDBSTUB_DEVICE_TCP,GDBSTUB_DEF_TCPPORT); //Default port is 2828
