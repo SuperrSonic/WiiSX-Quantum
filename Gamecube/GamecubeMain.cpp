@@ -3083,8 +3083,8 @@ static void createBanner(const char *titlepath, char useStates)
 		memcpy(header, "WIBN", 4);
 		// header[7] = 1; // no copy or move
 		header[9] = 2; // no animation
-		alignas(16) char sTitle[0x21] = "Power Rangers                   ";
-		alignas(16) char sSub[0x21]   = "Lightspeed Rescue               ";
+		char sTitle[0x21] = "Power Rangers                   ";
+		char sSub[0x21]   = "Lightspeed Rescue               ";
 		u8 i = 0;
 		u8 pos = 0;
 		for(i=1; i<0x40; i+=2) {
@@ -3711,6 +3711,10 @@ int main(int argc, char *argv[])
 #ifndef WII
 	DVD_Init();
 #endif
+
+// TEST DOL
+sleep(10);
+return 0;
 
 #ifdef DEBUGON
 	//DEBUG_Init(GDBSTUB_DEVICE_TCP,GDBSTUB_DEF_TCPPORT); //Default port is 2828
