@@ -270,17 +270,12 @@ static void title_init(void) {
 	title_get_msid();
 	title_get_ngid();
 	title_get_title_path();
-	
-	if (HAVE_AHBPROT)
-		sleep(20);
-	else
-		sleep(5);
-	
+
 	// This allows isfs.c to set the correct permissions
 	// so saves can be copied by Data Management.
 	// This doesn't solve the issue of needing NAND access patched
 	// in order to read the ROM from the content folder.
-	get_uid();
+//	get_uid();
 }
 
 static bool ISFS_Mount(s32 read_only);
@@ -566,7 +561,7 @@ static int _ISFS_open_r(struct _reent *r, void *fileStruct, const char *path, in
 		ISFS_CreateFile(abspath, 0, iOwnerPerm, iGroupPerm, iOtherPerm);
 		
 		// Change attributes for channel save
-		ISFS_SetAttr(abspath, ownerID, 0x3850, 0, 3, 3, 0); // 8P
+		//ISFS_SetAttr(abspath, ownerID, 0x3850, 0, 3, 3, 0); // 8P
 	}
 
 	int iOpenMode = 0;
