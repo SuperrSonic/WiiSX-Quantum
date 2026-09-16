@@ -127,7 +127,7 @@ MainFrame::MainFrame()
 												FRAME_BUTTONS[i].x+FRAME_BUTTONS[i].width, FRAME_BUTTONS[i].y, 
 												FRAME_BUTTONS[i].y+FRAME_BUTTONS[i].height);
 	}
-	setDefaultFocus(FRAME_BUTTONS[autoboot_warn ? 4 : 4].button);
+	setDefaultFocus(FRAME_BUTTONS[4].button);
 	setEnabled(true);
 
 }

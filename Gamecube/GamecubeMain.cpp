@@ -241,9 +241,6 @@ static bool is_vwii(void) {
 #include <string.h>
 #include <stdio.h>
 
-// Assuming title_id is defined globally somewhere:
-// extern u64 title_id;
-
 static fstats __st ATTRIBUTE_ALIGN(32);
 static u32 ownerID = 0;
 
@@ -282,7 +279,6 @@ static void get_uid(void) {
 		free(uid_bin);
 	}
 }
-
 
 static void title_init(void) {
 	memset(title_path, 0, sizeof(title_path));

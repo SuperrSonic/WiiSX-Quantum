@@ -118,8 +118,8 @@ CurrentRomFrame::CurrentRomFrame()
 												FRAME_BUTTONS[i].y+FRAME_BUTTONS[i].height);
 	}
 	
-	if(Autoboot)
-		FRAME_BUTTONS[4].y = 100.0;
+	//if(Autoboot)
+		FRAME_BUTTONS[4].y = 120.0;
 	setDefaultFocus(FRAME_BUTTONS[Autoboot ? 4 : 0].button);
 	setBackFunc(Func_ReturnFromCurrentRomFrame);
 	setEnabled(true);
