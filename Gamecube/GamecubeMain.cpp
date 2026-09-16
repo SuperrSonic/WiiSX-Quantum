@@ -238,32 +238,55 @@ static fstats __st ATTRIBUTE_ALIGN(32);
 static u32 ownerID = 0;
 
 static void get_uid(void) {
-	s32 fd = -1;
-	fd = ISFS_Open("/sys/uid.sys", ISFS_OPEN_READ);
-	if(fd < 0) {
-		printf("Failed to get uid!");
-	} else {
-		u64 curTID = 0;
-		u8 *uid_bin = NULL;
-		
-		ISFS_GetFileStats(fd, &__st);
-		DCInvalidateRange(&__st, sizeof(__st));
-		
-		uid_bin = (u8 *) memalign(32, __st.file_length);
-		ISFS_Read(fd, uid_bin, __st.file_length);
-		ISFS_Close(fd);
-		int id = 0;
-		for(id = 0; id < __st.file_length; id += 0xC) {
-			memcpy(&curTID, &uid_bin[id], 8);
-			if(curTID == title_id) {
-				memcpy(&ownerID, &uid_bin[id+8], 4);
-				printf("Show UID: 0x%X\n", ownerID);
-				break;
-			}
-		}
-		free(uid_bin);
-	}
+    s32 fd = ISFS_Open("/sys/uid.sys", ISFS_OPEN_READ);
+    if (fd < 0) {
+        printf("Failed to get uid! (Open failed: %d)\n", fd);
+        return;
+    }
+
+    fstat __st;
+    s32 ret = ISFS_GetFileStats(fd, &__st);
+    if (ret < 0) {
+        printf("Failed to get file stats: %d\n", ret);
+        ISFS_Close(fd);
+        return;
+    }
+
+	// Presumably, the reason why it sometimes failed was due to the size of UID
+	// changing whenever a new title got installed or removed.
+
+    u32 alloc_size = (__st.size + 31) & ~31; 
+    u8 *uid_bin = (u8 *) memalign(32, alloc_size);
+    if (!uid_bin) {
+        printf("Memory allocation failed!\n");
+        ISFS_Close(fd);
+        return;
+    }
+    DCInvalidateRange(uid_bin, alloc_size);
+
+    ret = ISFS_Read(fd, uid_bin, __st.size);
+    ISFS_Close(fd);
+
+    if (ret < 0) {
+        printf("ISFS_Read failed: %d\n", ret);
+        free(uid_bin);
+        return;
+    }
+
+    u64 curTID = 0;
+    int id = 0;
+    for (id = 0; id < (int)__st.size; id += 0xC) {
+        memcpy(&curTID, &uid_bin[id], 8);
+        if (curTID == title_id) {
+            memcpy(&ownerID, &uid_bin[id + 8], 4);
+            printf("Show UID: 0x%X\n", ownerID);
+            break;
+        }
+    }
+
+    free(uid_bin);
 }
+
 
 static void title_init(void) {
 	memset(title_path, 0, sizeof(title_path));
@@ -275,7 +298,7 @@ static void title_init(void) {
 	// so saves can be copied by Data Management.
 	// This doesn't solve the issue of needing NAND access patched
 	// in order to read the ROM from the content folder.
-//	get_uid();
+	get_uid();
 }
 
 static bool ISFS_Mount(s32 read_only);
@@ -561,7 +584,7 @@ static int _ISFS_open_r(struct _reent *r, void *fileStruct, const char *path, in
 		ISFS_CreateFile(abspath, 0, iOwnerPerm, iGroupPerm, iOtherPerm);
 		
 		// Change attributes for channel save
-		//ISFS_SetAttr(abspath, ownerID, 0x3850, 0, 3, 3, 0); // 8P
+		ISFS_SetAttr(abspath, ownerID, 0x3850, 0, 3, 3, 0); // 8P
 	}
 
 	int iOpenMode = 0;
