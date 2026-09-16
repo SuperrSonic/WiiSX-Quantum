@@ -3083,10 +3083,8 @@ static void createBanner(const char *titlepath, char useStates)
 		memcpy(header, "WIBN", 4);
 		// header[7] = 1; // no copy or move
 		header[9] = 2; // no animation
-		alignas(16) char sTitle[0x21] = {0};
-		alignas(16) char sSub[0x21]   = {0};
-		snprintf(sTitle, 0x21, "Power Rangers                   ");
-		snprintf(sSub,   0x21, "Lightspeed Rescue               ");
+		alignas(16) char sTitle[0x21] = "Power Rangers                   ";
+		alignas(16) char sSub[0x21]   = "Lightspeed Rescue               ";
 		u8 i = 0;
 		u8 pos = 0;
 		for(i=1; i<0x40; i+=2) {
