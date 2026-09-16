@@ -234,57 +234,53 @@ static bool is_vwii(void) {
 	return title_is_installed(TITLEID_200);
 }
 
+#include <gctypes.h>
+#include <ogc/es.h>
+#include <ogc/ipc.h>
+#include <malloc.h>
+#include <string.h>
+#include <stdio.h>
+
+// Assuming title_id is defined globally somewhere:
+// extern u64 title_id;
+
 static fstats __st ATTRIBUTE_ALIGN(32);
 static u32 ownerID = 0;
 
 static void get_uid(void) {
-    s32 fd = ISFS_Open("/sys/uid.sys", ISFS_OPEN_READ);
-    if (fd < 0) {
-        printf("Failed to get uid! (Open failed: %d)\n", fd);
-        return;
-    }
+	s32 fd = -1;
+	fd = ISFS_Open("/sys/uid.sys", ISFS_OPEN_READ);
+	if(fd < 0) {
+		printf("Failed to get uid!\n");
+	} else {
+		u64 curTID = 0;
+		u8 *uid_bin = NULL;
+		ISFS_GetFileStats(fd, &__st);
+		DCInvalidateRange(&__st, sizeof(__st));
 
-    fstat __st;
-    s32 ret = ISFS_GetFileStats(fd, &__st);
-    if (ret < 0) {
-        printf("Failed to get file stats: %d\n", ret);
-        ISFS_Close(fd);
-        return;
-    }
+		u32 alloc_len = (__st.file_length + 31) & ~31;
+		uid_bin = (u8 *) memalign(32, alloc_len);
+		if (uid_bin == NULL) {
+			printf("Failed to allocate memory for uid_bin!\n");
+			ISFS_Close(fd);
+			return;
+		}
 
-	// Presumably, the reason why it sometimes failed was due to the size of UID
-	// changing whenever a new title got installed or removed.
+		ISFS_Read(fd, uid_bin, __st.file_length);
+		ISFS_Close(fd);
+		DCInvalidateRange(uid_bin, alloc_len);
 
-    u32 alloc_size = (__st.size + 31) & ~31; 
-    u8 *uid_bin = (u8 *) memalign(32, alloc_size);
-    if (!uid_bin) {
-        printf("Memory allocation failed!\n");
-        ISFS_Close(fd);
-        return;
-    }
-    DCInvalidateRange(uid_bin, alloc_size);
-
-    ret = ISFS_Read(fd, uid_bin, __st.size);
-    ISFS_Close(fd);
-
-    if (ret < 0) {
-        printf("ISFS_Read failed: %d\n", ret);
-        free(uid_bin);
-        return;
-    }
-
-    u64 curTID = 0;
-    int id = 0;
-    for (id = 0; id < (int)__st.size; id += 0xC) {
-        memcpy(&curTID, &uid_bin[id], 8);
-        if (curTID == title_id) {
-            memcpy(&ownerID, &uid_bin[id + 8], 4);
-            printf("Show UID: 0x%X\n", ownerID);
-            break;
-        }
-    }
-
-    free(uid_bin);
+		int id = 0;
+		for(id = 0; id < __st.file_length; id += 0xC) {
+			memcpy(&curTID, &uid_bin[id], 8);
+			if(curTID == title_id) {
+				memcpy(&ownerID, &uid_bin[id+8], 4);
+				printf("Show UID: 0x%X\n", ownerID);
+				break;
+			}
+		}
+		free(uid_bin);
+	}
 }
 
 
