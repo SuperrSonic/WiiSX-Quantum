@@ -49,7 +49,7 @@ enum ConfigDeflicker
 extern char volume;
 enum iVolume
 {
-	VOLUME_LOUDEST=1,
+	VOLUME_LOUDEST=0,
 	VOLUME_LOUD,
 	VOLUME_MEDIUM,
 	VOLUME_LOW

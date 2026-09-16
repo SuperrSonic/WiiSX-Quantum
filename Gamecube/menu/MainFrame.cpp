@@ -127,7 +127,7 @@ MainFrame::MainFrame()
 												FRAME_BUTTONS[i].x+FRAME_BUTTONS[i].width, FRAME_BUTTONS[i].y, 
 												FRAME_BUTTONS[i].y+FRAME_BUTTONS[i].height);
 	}
-	setDefaultFocus(FRAME_BUTTONS[autoboot_warn ? 1 : 0].button);
+	setDefaultFocus(FRAME_BUTTONS[autoboot_warn ? 4 : 0].button);
 	setEnabled(true);
 
 }
@@ -221,7 +221,7 @@ extern char shutdown;
 
 void Func_ExitToLoader()
 {
-	if(menu::MessageBox::getInstance().askMessage("Are you sure you want to exit?"))
+	if(menu::MessageBox::getInstance().askMessage("Are you sure?"))
 		shutdown = 2;
 }
 
