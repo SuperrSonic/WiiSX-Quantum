@@ -3541,10 +3541,10 @@ void loadSettings(int argc, char *argv[])
 		if((DolSettings[5][7] - '0') < 10) {
 			//spu_config.iVolume = 640 + (9 - (DolSettings[5][7] - '0')) * 35;
 			
-			if((DolSettings[5][7] - '0') == 0)
-				audioEnabled = 0;
-			else
-				spu_config.iVolume = 1024 - ((DolSettings[5][7] - '0') * 192);
+			//if((DolSettings[5][7] - '0') == 0)
+			//	audioEnabled = 0;
+			//else
+				spu_config.iVolume = 1024 - (((DolSettings[5][7] - '0') - 1) * 192);
 			
 			// Will cause problems in the GUI
 		}
