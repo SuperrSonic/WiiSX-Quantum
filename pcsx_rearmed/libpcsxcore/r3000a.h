@@ -226,6 +226,7 @@ void psxExecuteBios();
 /* cycle multiplier handling (separate multiplier while the BIOS boots) */
 int  psxGetCycleMult(void);
 void psxBiosBootBegin(void);
+u32  psxBiosBootHold(void);
 int  psxBiosBootActive(void);
 void psxBiosBootArm(u32 addr, const u8 *sig);
 void psxBiosBootEnd(void);

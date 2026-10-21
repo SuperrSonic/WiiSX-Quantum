@@ -59,7 +59,7 @@ extern "C" {
 #include <psemu_plugin_defs.h>
 
 //volatile char DolSettings[26][16] __attribute__((aligned(16))) = {
-alignas(16) volatile char DolSettings[27][16] = {
+alignas(16) volatile char DolSettings[28][16] = {
     "GAME SETTINGS",
     "ScaleFilter=2",  // Point(0), Bilinear(1), Area(2)
     "Deflicker=0",    // Affects 480i and 480p only
@@ -86,7 +86,8 @@ alignas(16) volatile char DolSettings[27][16] = {
     "Wii_RIGHT=D",    // Wii D-pad
     "Analog=0",       // PS1 force analog sticks, otherwise left stick mirrors d-pad
 	"PowerBtn=0",     // Pressing it opens the menu(0) or turns off(1) no playlog
-	"BiosClock=NaN"   // Allows original PS1 bios to play without lag
+	"BiosClock=NaN",  // Allows original PS1 bios to play without lag
+	"BiosHold=6500"   // Stalls game launch so the jingle can finish
 };
 
 #ifdef WII
@@ -3421,6 +3422,7 @@ void loadSettings(int argc, char *argv[])
 	// Higher = slower BIOS, 0 = disabled. Tune until the intro animation lasts
 	// as long as its sound.
 	Config.cycle_multiplier_bios = 0;
+	Config.bios_boot_hold_ms = 0;
 	
 	strcpy(Config.PluginsDir, "plugins");
 	strcpy(Config.Gpu, "builtin_gpu");
@@ -3581,6 +3583,7 @@ void loadSettings(int argc, char *argv[])
 			shutdownBtn = (DolSettings[25][9] - '0');
 		
 		Config.cycle_multiplier_bios = atoi((const char*)&DolSettings[26][10]);
+		Config.bios_boot_hold_ms = atoi((const char*)&DolSettings[27][9]);
 		
 		// Input remap enabler
 		if(DolSettings[11][0] == 0x49) {

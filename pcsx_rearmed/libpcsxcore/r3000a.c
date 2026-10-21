@@ -68,6 +68,32 @@ static struct {
 	u8 sig[16];
 } biosBoot;
 
+/*
+ * Minimum BIOS boot time: the intro animation is paced by video frames, so
+ * slowing the CPU does not stretch it. Instead the CD reads the BIOS does to
+ * load the game are held back until Config.bios_boot_hold_ms of emulated time
+ * have passed since reset, so the game can't start (and cut the jingle) before.
+ */
+#define BIOS_HOLD_MAX_MS 15000 /* the BIOS may time out CD reads if held for too long */
+
+static boolean biosHoldActive;
+static u32 biosHoldUntil;
+
+// cycles left to hold CD reads, 0 = don't hold
+u32 psxBiosBootHold(void)
+{
+	s32 left;
+
+	if (likely(!biosHoldActive))
+		return 0;
+	left = (s32)(biosHoldUntil - psxRegs.cycle);
+	if (left <= 0) {
+		biosHoldActive = FALSE;
+		return 0;
+	}
+	return left;
+}
+
 int psxGetCycleMult(void)
 {
 	if (biosBoot.active && Config.cycle_multiplier_bios)
@@ -78,7 +104,13 @@ int psxGetCycleMult(void)
 
 void psxBiosBootBegin(void)
 {
+	int ms = Config.bios_boot_hold_ms;
+
 	memset(&biosBoot, 0, sizeof(biosBoot));
+	if (ms > BIOS_HOLD_MAX_MS)
+		ms = BIOS_HOLD_MAX_MS;
+	biosHoldActive = !Config.HLE && Config.SlowBoot && ms > 0;
+	biosHoldUntil = (PSXCLK / 1000) * (u32)ms; // psxRegs.cycle is 0 after reset
 	biosBoot.active = !Config.HLE && Config.SlowBoot && Config.cycle_multiplier_bios;
 }
 
@@ -105,6 +137,7 @@ void psxBiosBootArm(u32 addr, const u8 *sig)
 
 void psxBiosBootEnd(void)
 {
+	biosHoldActive = FALSE; // also called on savestate load
 	if (!biosBoot.active)
 		return;
 	biosBoot.active = FALSE;

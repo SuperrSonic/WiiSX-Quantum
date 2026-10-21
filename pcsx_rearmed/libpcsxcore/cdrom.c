@@ -1343,6 +1343,14 @@ static void cdrReadInterrupt(void)
 	u8 subqPos[3];
 	int read_ok;
 	int is_start;
+	u32 hold;
+
+	// BIOS boot: keep the game from loading before the intro jingle is over
+	hold = psxBiosBootHold();
+	if (hold) {
+		CDRPLAYREAD_INT(hold, 0);
+		return;
+	}
 
 	memcpy(subqPos, cdr.SetSectorPlay, sizeof(subqPos));
 	msfiAdd(subqPos, cdr.SubqForwardSectors);
