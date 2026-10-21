@@ -289,6 +289,11 @@ static void ari64_notify(enum R3000Anote note, void *data) {
 			ari64_reset();
 		psxInt.Notify(note, data);
 		break;
+	case R3000ACPU_NOTIFY_CYCLE_MULT_CHANGED:
+		psxInt.Notify(note, data);
+		// can be called from compiled code, so only mark things invalid
+		new_dynarec_invalidate_all_pages();
+		break;
 	}
 }
 
@@ -301,7 +306,7 @@ static void ari64_apply_config()
 	else
 		new_dynarec_hacks &= ~NDHACK_NO_STALLS;
 
-	if (Config.cycle_multiplier != cycle_multiplier_old
+	if (psxGetCycleMult() != cycle_multiplier_old
 	    || new_dynarec_hacks != new_dynarec_hacks_old)
 	{
 		new_dynarec_clear_full();

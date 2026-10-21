@@ -84,6 +84,7 @@ void gen_interupt(psxCP0Regs *cp0)
 	evprintf("  +ge %08x, %u->%u (%d)\n", psxRegs.pc, psxRegs.cycle,
 		next_interupt, next_interupt - psxRegs.cycle);
 
+	psxBiosBootCheck();
 	irq_test(cp0);
 	//pending_exception = 1;
 

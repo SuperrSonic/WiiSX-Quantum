@@ -210,9 +210,12 @@ int LoadCdrom() {
 	int i, ret;
 
 	if (!Config.HLE) {
-		if (psxRegs.pc != 0x80030000) // BiosBootBypass'ed or custom BIOS?
-			return 0;
-		if (Config.SlowBoot)
+		if (Config.SlowBoot) {
+			// the BIOS boots the game itself, we only need to know when it starts
+			if (!psxBiosBootActive())
+				return 0;
+		}
+		else if (psxRegs.pc != 0x80030000) // BiosBootBypass'ed or custom BIOS?
 			return 0;
 	}
 
@@ -272,6 +275,17 @@ int LoadCdrom() {
 	memcpy(&tmpHead, buf + 12, sizeof(EXE_HEADER));
 	for (i = 2; i < sizeof(tmpHead.d) / sizeof(tmpHead.d[0]); i++)
 		tmpHead.d[i] = SWAP32(tmpHead.d[i]);
+
+	if (!Config.HLE && Config.SlowBoot) {
+		// remember the first bytes of the executable, used to detect
+		// the end of the BIOS boot phase (see psxBiosBootCheck())
+		if (tmpHead.h.t_size >= 2048) {
+			incTime();
+			READTRACK();
+			psxBiosBootArm(tmpHead.h.t_addr, (u8 *)buf + 12);
+		}
+		return 0;
+	}
 
 	SysPrintf("manual booting '%s' pc=%x\n", exename, tmpHead.h.pc0);
 	sp = tmpHead.h.s_addr;
@@ -792,6 +806,7 @@ int LoadState(const char *file) {
 		CdromFrontendId = misc->CdromFrontendId;
 	}
 
+	psxBiosBootEnd();
 	psxCpu->Notify(R3000ACPU_NOTIFY_AFTER_LOAD, NULL);
 
 	if (Config.HLE)

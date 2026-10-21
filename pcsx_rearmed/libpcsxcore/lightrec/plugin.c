@@ -569,6 +569,8 @@ static void lightrec_plugin_execute_block(enum blockExecCaller caller)
 	lightrec_plugin_execute_internal(true);
 }
 
+static void lightrec_plugin_apply_config(void);
+
 static void lightrec_plugin_clear(u32 addr, u32 size)
 {
 	if ((addr == 0 && size == UINT32_MAX)
@@ -596,13 +598,17 @@ static void lightrec_plugin_notify(enum R3000Anote note, void *data)
 		if (data == NULL)
 			lightrec_invalidate_all(lightrec_state);
 		break;
+	case R3000ACPU_NOTIFY_CYCLE_MULT_CHANGED:
+		// cycle counts are baked into the compiled blocks
+		lightrec_plugin_apply_config();
+		lightrec_invalidate_all(lightrec_state);
+		break;
 	}
 }
 
 static void lightrec_plugin_apply_config()
 {
-	u32 cycle_mult = Config.cycle_multiplier_override && Config.cycle_multiplier == CYCLE_MULT_DEFAULT
-		? Config.cycle_multiplier_override : Config.cycle_multiplier;
+	u32 cycle_mult = psxGetCycleMult();
 	assert(cycle_mult);
 
 	lightrec_set_cycles_per_opcode(lightrec_state, cycle_mult * 1024 / 100);

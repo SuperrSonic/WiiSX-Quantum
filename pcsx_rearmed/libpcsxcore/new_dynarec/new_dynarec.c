@@ -6220,8 +6220,7 @@ static noinline void new_dynarec_test(void)
 
 static int get_cycle_multiplier(void)
 {
-  return Config.cycle_multiplier_override && Config.cycle_multiplier == CYCLE_MULT_DEFAULT
-     ? Config.cycle_multiplier_override : Config.cycle_multiplier;
+  return psxGetCycleMult();
 }
 
 // clear the state completely, instead of just marking
@@ -6251,13 +6250,13 @@ void new_dynarec_clear_full(void)
   stat_clear(stat_blocks);
   stat_clear(stat_links);
 
-  if (cycle_multiplier_old != Config.cycle_multiplier
+  if (cycle_multiplier_old != get_cycle_multiplier()
       || new_dynarec_hacks_old != new_dynarec_hacks)
   {
     SysPrintf("ndrc config: mul=%d, ha=%x, pex=%d\n",
       get_cycle_multiplier(), new_dynarec_hacks, Config.PreciseExceptions);
   }
-  cycle_multiplier_old = Config.cycle_multiplier;
+  cycle_multiplier_old = get_cycle_multiplier();
   new_dynarec_hacks_old = new_dynarec_hacks;
 }
 

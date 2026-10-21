@@ -44,6 +44,7 @@ enum R3000Anote {
 	R3000ACPU_NOTIFY_CACHE_UNISOLATED = 1,
 	R3000ACPU_NOTIFY_BEFORE_SAVE,  // data arg - hle if non-null
 	R3000ACPU_NOTIFY_AFTER_LOAD,
+	R3000ACPU_NOTIFY_CYCLE_MULT_CHANGED, // psxGetCycleMult() result changed
 };
 
 enum blockExecCaller {
@@ -221,6 +222,14 @@ void psxShutdown();
 void psxException(u32 code, enum R3000Abdt bdt, psxCP0Regs *cp0);
 void psxBranchTest();
 void psxExecuteBios();
+
+/* cycle multiplier handling (separate multiplier while the BIOS boots) */
+int  psxGetCycleMult(void);
+void psxBiosBootBegin(void);
+int  psxBiosBootActive(void);
+void psxBiosBootArm(u32 addr, const u8 *sig);
+void psxBiosBootEnd(void);
+void psxBiosBootCheck(void);
 void psxJumpTest();
 
 void irq10Interrupt();

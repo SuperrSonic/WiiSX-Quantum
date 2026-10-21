@@ -90,8 +90,8 @@ alignas(16) volatile char DolSettings[26][16] = {
 
 #ifdef WII
 
-#define NAND_TITLE 1
-//#undef NAND_TITLE
+//#define NAND_TITLE 1
+#undef NAND_TITLE
 
 #ifndef NAND_TITLE
 const char *title_get_path(void) {
@@ -3415,8 +3415,11 @@ void loadSettings(int argc, char *argv[])
 	LoadCdBios = BOOTTHRUBIOS_YES;
 	biosDevice = BIOSDEVICE_SD;
 	
-	// SuSo: Try to downclock bios, doesn't work
-	//Config.cycle_multiplier_override = 400;
+	// Cycle multiplier used only while the BIOS intro (SlowBoot) runs, it goes
+	// back to cycle_multiplier as soon as the BIOS starts loading the game.
+	// Higher = slower BIOS, 0 = disabled. Tune until the intro animation lasts
+	// as long as its sound.
+	Config.cycle_multiplier_bios = 300;
 	
 	strcpy(Config.PluginsDir, "plugins");
 	strcpy(Config.Gpu, "builtin_gpu");

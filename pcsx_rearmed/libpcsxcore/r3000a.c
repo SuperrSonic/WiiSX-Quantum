@@ -52,6 +52,86 @@ int psxInit() {
 	return psxCpu->Init();
 }
 
+/*
+ * BIOS boot phase: while the BIOS intro runs (SlowBoot) the CPU can be
+ * "underclocked" with Config.cycle_multiplier_bios so that the intro
+ * animation lasts as long as its sound. The phase ends as soon as the BIOS
+ * starts loading the game executable (its first bytes show up in RAM, see
+ * LoadCdrom()), or after BIOS_BOOT_MAX_CYCLES as a safety net.
+ */
+#define BIOS_BOOT_MAX_CYCLES (PSXCLK * 45u) /* 45 sec, fits in u32 */
+
+static struct {
+	boolean active;
+	boolean armed;
+	u32 addr;
+	u8 sig[16];
+} biosBoot;
+
+int psxGetCycleMult(void)
+{
+	if (biosBoot.active && Config.cycle_multiplier_bios)
+		return Config.cycle_multiplier_bios;
+	return Config.cycle_multiplier_override && Config.cycle_multiplier == CYCLE_MULT_DEFAULT
+		? Config.cycle_multiplier_override : Config.cycle_multiplier;
+}
+
+void psxBiosBootBegin(void)
+{
+	memset(&biosBoot, 0, sizeof(biosBoot));
+	biosBoot.active = !Config.HLE && Config.SlowBoot && Config.cycle_multiplier_bios;
+}
+
+int psxBiosBootActive(void)
+{
+	return biosBoot.active;
+}
+
+// remember what the start of the game executable looks like in RAM
+void psxBiosBootArm(u32 addr, const u8 *sig)
+{
+	int i, nonzero = 0;
+
+	if (!biosBoot.active)
+		return;
+	for (i = 0; i < sizeof(biosBoot.sig); i++)
+		nonzero |= sig[i];
+	if (!nonzero) // can't tell it apart from empty RAM, rely on the time limit
+		return;
+	memcpy(biosBoot.sig, sig, sizeof(biosBoot.sig));
+	biosBoot.addr = addr;
+	biosBoot.armed = TRUE;
+}
+
+void psxBiosBootEnd(void)
+{
+	if (!biosBoot.active)
+		return;
+	biosBoot.active = FALSE;
+	biosBoot.armed = FALSE;
+	SysPrintf("BIOS boot phase done @%u, cycle multiplier %d -> %d\n",
+		psxRegs.cycle, Config.cycle_multiplier_bios, psxGetCycleMult());
+	psxCpu->Notify(R3000ACPU_NOTIFY_CYCLE_MULT_CHANGED, NULL);
+}
+
+// called once per timeslice by all cpu cores, must be cheap
+void psxBiosBootCheck(void)
+{
+	void *ptr;
+
+	if (likely(!biosBoot.active))
+		return;
+	if (psxRegs.cycle > BIOS_BOOT_MAX_CYCLES) {
+		psxBiosBootEnd();
+		return;
+	}
+	if (!biosBoot.armed)
+		return;
+	ptr = PSXM(biosBoot.addr);
+	if (ptr != INVALID_PTR && memcmp(ptr, biosBoot.sig, sizeof(biosBoot.sig)) == 0)
+		psxBiosBootEnd();
+}
+
 void psxReset() {
 	boolean introBypassed = FALSE;
 	psxMemReset();
@@ -67,6 +147,7 @@ void psxReset() {
 		psxRegs.CP0.n.SR &= ~(1u << 22); // RAM exception vector
 	}
 
+	psxBiosBootBegin();
 	psxCpu->ApplyConfig();
 	psxCpu->Reset();
 
@@ -126,8 +207,10 @@ void psxException(u32 cause, enum R3000Abdt bdt, psxCP0Regs *cp0) {
 }
 
 void psxBranchTest() {
-	if ((psxRegs.cycle - psxNextsCounter) >= psxNextCounter)
+	if ((psxRegs.cycle - psxNextsCounter) >= psxNextCounter) {
 		psxRcntUpdate();
+		psxBiosBootCheck();
+	}
 
 	irq_test(&psxRegs.CP0);
 

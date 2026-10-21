@@ -145,6 +145,7 @@ typedef struct {
 	int GpuListWalking;
 	int cycle_multiplier; // 100 for 1.0
 	int cycle_multiplier_override;
+	int cycle_multiplier_bios; // used only while the BIOS boots (SlowBoot), 0 = off
 	u8 Cpu; // CPU_DYNAREC or CPU_INTERPRETER
 	u8 PsxType; // PSX_TYPE_NTSC or PSX_TYPE_PAL
 	struct {

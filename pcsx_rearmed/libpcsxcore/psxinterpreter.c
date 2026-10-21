@@ -1246,6 +1246,9 @@ static void intNotify(enum R3000Anote note, void *data) {
 		break;
 	case R3000ACPU_NOTIFY_CACHE_UNISOLATED:
 		break;
+	case R3000ACPU_NOTIFY_CYCLE_MULT_CHANGED:
+		psxRegs.subCycleStep = 0x10000 * psxGetCycleMult() / 100;
+		break;
 	}
 }
 
@@ -1342,8 +1345,7 @@ void intApplyConfig() {
 	else
 		fetch = fetchICache;
 
-	cycle_mult = Config.cycle_multiplier_override && Config.cycle_multiplier == CYCLE_MULT_DEFAULT
-		? Config.cycle_multiplier_override : Config.cycle_multiplier;
+	cycle_mult = psxGetCycleMult();
 	psxRegs.subCycleStep = 0x10000 * cycle_mult / 100;
 }
 
