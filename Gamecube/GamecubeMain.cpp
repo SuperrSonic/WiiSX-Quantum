@@ -3581,7 +3581,7 @@ void loadSettings(int argc, char *argv[])
 			shutdownBtn = (DolSettings[25][9] - '0');
 		
 		if(DolSettings[26][10][0] != 'N') // doesn't matter
-			cycle_multiplier_bios = atoi(DolSettings[26][10]);
+			Config.cycle_multiplier_bios = atoi(&DolSettings[26][10]);
 		
 		// Input remap enabler
 		if(DolSettings[11][0] == 0x49) {
