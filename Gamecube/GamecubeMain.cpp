@@ -59,7 +59,7 @@ extern "C" {
 #include <psemu_plugin_defs.h>
 
 //volatile char DolSettings[26][16] __attribute__((aligned(16))) = {
-alignas(16) volatile char DolSettings[26][16] = {
+alignas(16) volatile char DolSettings[27][16] = {
     "GAME SETTINGS",
     "ScaleFilter=2",  // Point(0), Bilinear(1), Area(2)
     "Deflicker=0",    // Affects 480i and 480p only
