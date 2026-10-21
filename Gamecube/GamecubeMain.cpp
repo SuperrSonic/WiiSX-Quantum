@@ -86,14 +86,14 @@ alignas(16) volatile char DolSettings[28][16] = {
     "Wii_RIGHT=D",    // Wii D-pad
     "Analog=0",       // PS1 force analog sticks, otherwise left stick mirrors d-pad
 	"PowerBtn=0",     // Pressing it opens the menu(0) or turns off(1) no playlog
-	"BiosClock=NaN",  // Allows original PS1 bios to play without lag
-	"BiosHold=6500"   // Stalls game launch so the jingle can finish
+	"BiosClock=0",    // Allows original PS1 bios to play without lag, 350
+	"BiosHold=0"      // Stalls game launch so the bios lasts longer, it doesn't help the jingle finish
 };
 
 #ifdef WII
 
-//#define NAND_TITLE 1
-#undef NAND_TITLE
+#define NAND_TITLE 1
+//#undef NAND_TITLE
 
 #ifndef NAND_TITLE
 const char *title_get_path(void) {
