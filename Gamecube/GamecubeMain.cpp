@@ -3419,7 +3419,7 @@ void loadSettings(int argc, char *argv[])
 	// back to cycle_multiplier as soon as the BIOS starts loading the game.
 	// Higher = slower BIOS, 0 = disabled. Tune until the intro animation lasts
 	// as long as its sound.
-	Config.cycle_multiplier_bios = 300;
+	Config.cycle_multiplier_bios = 400;
 	
 	strcpy(Config.PluginsDir, "plugins");
 	strcpy(Config.Gpu, "builtin_gpu");
