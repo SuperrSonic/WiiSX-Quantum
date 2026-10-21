@@ -85,7 +85,8 @@ alignas(16) volatile char DolSettings[26][16] = {
     "Wii_LEFT=U",     // Wii D-pad
     "Wii_RIGHT=D",    // Wii D-pad
     "Analog=0",       // PS1 force analog sticks, otherwise left stick mirrors d-pad
-	"PowerBtn=0"      // Pressing it opens the menu(0) or turns off(1) no playlog
+	"PowerBtn=0",     // Pressing it opens the menu(0) or turns off(1) no playlog
+	"BiosClock=NaN"   // Allows original PS1 bios to play without lag
 };
 
 #ifdef WII
@@ -3419,7 +3420,7 @@ void loadSettings(int argc, char *argv[])
 	// back to cycle_multiplier as soon as the BIOS starts loading the game.
 	// Higher = slower BIOS, 0 = disabled. Tune until the intro animation lasts
 	// as long as its sound.
-	Config.cycle_multiplier_bios = 400;
+	Config.cycle_multiplier_bios = 0;
 	
 	strcpy(Config.PluginsDir, "plugins");
 	strcpy(Config.Gpu, "builtin_gpu");
@@ -3578,6 +3579,9 @@ void loadSettings(int argc, char *argv[])
 		
 		if((DolSettings[25][9] - '0') > 0)
 			shutdownBtn = (DolSettings[25][9] - '0');
+		
+		if(DolSettings[26][10][0] != 'N') // doesn't matter
+			cycle_multiplier_bios = atoi(DolSettings[26][10]);
 		
 		// Input remap enabler
 		if(DolSettings[11][0] == 0x49) {
