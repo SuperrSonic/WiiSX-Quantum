@@ -3378,8 +3378,13 @@ void loadSettings(int argc, char *argv[])
 	autoSave         = 1; // Auto Save Game
 	creditsScrolling = 0; // Normal menu for now
 	dynacore         = 0; // Dynarec
+#ifdef HW_RVL
 	screenMode		 = CONF_GetAspectRatio() != CONF_ASPECT_16_9 ? SCREENMODE_4x3 : SCREENMODE_16x9; // Stretch FB horizontally
 	videoMode		 = Prefer240p() ? VIDEOMODE_DS : VIDEOMODE_AUTO;
+#else
+	screenMode		 = SCREENMODE_4x3;
+	videoMode		 = VIDEOMODE_DS;
+#endif
 	videoWidth		 = VIDEOWIDTH_640;
 	videoLinear      = LINEAR_2x;
 	fileSortMode	 = FILESORT_DIRS_FIRST;
