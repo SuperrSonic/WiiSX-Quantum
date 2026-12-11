@@ -212,7 +212,8 @@ static int _GetKeys(int Control, BUTTONS * Keys, controller_config_t* config, in
 		c->rightStickX = GCtoPSXAnalog(stickX);
 		c->rightStickY = GCtoPSXAnalog(config->invertedYR ? stickY : -stickY);
 	}
-	
+
+#ifdef HW_RVL
 	// Wii Remote HOME should always work
 	if(wpadNeedScan) {
 		WPAD_ScanPads();
@@ -223,6 +224,7 @@ static int _GetKeys(int Control, BUTTONS * Keys, controller_config_t* config, in
 		//else if(buttons_down & WPAD_BUTTON_A)
 			//ForcePadType(0, 2);
 	}
+#endif
 
 	// Return 1 if whether the exit button(s) are pressed
 	return isHeld(config->exit) ? 0 : 1;
