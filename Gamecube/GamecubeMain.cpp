@@ -3265,6 +3265,7 @@ void readConfig(FILE* f);
 void writeConfig(FILE* f);
 int checkBiosExists(int testDevice);
 
+#ifdef HW_RVL
 const char _vcsettings_path[] __attribute__((aligned(32))) =
               "/shared2/menu/vc/settings.sav";
 
@@ -3312,6 +3313,7 @@ static bool Prefer240p()
 
 	return res;
 }
+#endif
 
 static int getIndex(char button) {
     switch (button) {
@@ -3344,6 +3346,7 @@ static button_t GCbuttons[] = {
 	{ 12, PAD_BUTTON_Y,    "Y" },
 };
 
+#ifdef HW_RVL
 static button_t Wiibuttons[] = {
 	{  1, WPAD_BUTTON_UP,        "D-Up" },
 	{  4, WPAD_BUTTON_DOWN,      "D-Down" },
@@ -3354,6 +3357,7 @@ static button_t Wiibuttons[] = {
 	{ 10, WPAD_BUTTON_1,         "1" },
 	{ 11, WPAD_BUTTON_2,         "2" },
 };
+#endif
 
 void loadSettings(int argc, char *argv[])
 {
@@ -3383,7 +3387,7 @@ void loadSettings(int argc, char *argv[])
 	videoMode		 = Prefer240p() ? VIDEOMODE_DS : VIDEOMODE_AUTO;
 #else
 	screenMode		 = SCREENMODE_4x3;
-	videoMode		 = VIDEOMODE_DS;
+	videoMode		 = VIDEO_HaveComponentCable() ? VIDEOMODE_AUTO : VIDEOMODE_DS;
 #endif
 	videoWidth		 = VIDEOWIDTH_640;
 	videoLinear      = LINEAR_2x;
