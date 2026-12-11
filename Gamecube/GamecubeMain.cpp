@@ -3596,6 +3596,7 @@ void loadSettings(int argc, char *argv[])
 			if((DolSettings[15][12]) > 0)
 				controller_GC.config_default.TRI = &GCbuttons[getIndex(DolSettings[15][12])];
 			
+		#ifdef HW_RVL
 			// Wii D-Pad
 			if((DolSettings[16][11]) > 0)
 				controller_Wiimote.config_default.CIR = &Wiibuttons[getIndex2(DolSettings[16][11])];
@@ -3615,6 +3616,7 @@ void loadSettings(int argc, char *argv[])
 				controller_Wiimote.config_default.DL = &Wiibuttons[getIndex2(DolSettings[22][9])];
 			if((DolSettings[23][10]) > 0)
 				controller_Wiimote.config_default.DR = &Wiibuttons[getIndex2(DolSettings[23][10])];
+		#endif
 		}
 	}
 }
