@@ -43,7 +43,7 @@ jobs:
         mkdir build_wii
         cmake -B build_wii -DCMAKE_BUILD_TYPE=None -DWIISX_TARGET=NintendoWii -DGPU_PLUGIN=Peops
         cmake --build build_wii
-        mv build_wii/WiiSX.dol release/apps/wiiSX/boot.dol
+        mv build_wii/WiiSX.elf release/apps/wiiSX/boot.elf
       working-directory: pcsxgc
       
     - name: Build WiiSX (unai gpu)
@@ -51,7 +51,7 @@ jobs:
         mkdir build_wii_unai
         cmake -B build_wii_unai -DCMAKE_BUILD_TYPE=None -DWIISX_TARGET=NintendoWii -DGPU_PLUGIN=Unai
         cmake --build build_wii_unai
-        mv build_wii_unai/WiiSX.dol release_unai/apps/wiiSX/boot.dol
+        mv build_wii_unai/WiiSX.elf release_unai/apps/wiiSX/boot.elf
       working-directory: pcsxgc
 
     - name: Build CubeSX (soft gfx)
