@@ -253,7 +253,10 @@ int psxMemInit(void)
 
 //extern bool Autoboot;
 extern char AutobootROM[256];
+
+#ifdef HW_RVL
 extern const u8 openBios[0x80000];
+#endif
 
 void psxMemReset() {
 	FILE *f = NULL;
@@ -263,7 +266,8 @@ void psxMemReset() {
 	memset(psxP, 0xff, 0x00010000);
 
 	Config.HLE = TRUE;
-	
+
+#ifdef HW_RVL
 	// SuSo: for channels, just load openbios
 	if(AutobootROM[0] != 0) {
 		// This check makes it easy to disable by hex editing
@@ -275,6 +279,7 @@ void psxMemReset() {
 			return;
 		}
 	}
+#endif
 
 	if (strcmp(Config.Bios, "HLE") != 0) {
 		sprintf(bios, "%s/%s", Config.BiosDir, Config.Bios);
@@ -509,6 +514,7 @@ void *psxMemPointer(u32 mem) {
 	}
 }
 
+#ifdef HW_RVL
 // SuSo: just for now
 const u8 openBios[0x80000] = {
 	0x13, 0x00, 0x08, 0x3c, 0x3f, 0x24, 0x08, 0x35, 0x80, 0x1f, 0x01, 0x3c, 0x10, 0x10, 0x28, 0xac, 
@@ -33281,3 +33287,4 @@ const u8 openBios[0x80000] = {
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 	
 };
+#endif

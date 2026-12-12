@@ -231,9 +231,6 @@ void Gui::draw()
 #endif
 				void (*rld)() = (void (*)()) 0x80001800;
 #ifdef HW_DOL
-				// It's crashing so let's just exit
-				exit(0);
-				
 				#define PSOSDLOADID 0x7c6000a6
 				// try to reload
 				if(*(volatile unsigned int*)0x80001800 == PSOSDLOADID) {
