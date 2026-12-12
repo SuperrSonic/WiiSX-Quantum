@@ -27,6 +27,10 @@
 #include "LoadingBar.h"
 #include "GuiResources.h"
 
+#ifdef HW_DOL
+#include <ogc/lwp_threads.h>
+#endif
+
 extern "C" {
 #include "../gc_input/controller.h"
 #ifdef WII
@@ -231,17 +235,16 @@ void Gui::draw()
 #endif
 				void (*rld)() = (void (*)()) 0x80001800;
 #ifdef HW_DOL
-				// It's crashing so let's just exit
-				exit(0);
-				
 				#define PSOSDLOADID 0x7c6000a6
-				// try to reload
-				if(*(volatile unsigned int*)0x80001800 == PSOSDLOADID) {
-					rld();
+				volatile unsigned int *stub = (volatile unsigned int*)0x80001800;
+				bool haveStub = (stub[0] == PSOSDLOADID) ||
+					(stub[1] == 0x53545542 && stub[2] == 0x48415858) || // STUBHAXX at 4
+					(stub[2] == 0x53545542 && stub[3] == 0x48415858);   // STUBHAXX at 8
+				if(haveStub) {
+					SYS_ResetSystem(SYS_SHUTDOWN, 0, 0);  // clears IABR, closes exceptions/threads
+					__lwp_thread_stopmultitasking(rld);   // runs rld() on libogc's own stack
 				}
-				else {
-					*(volatile unsigned int*)0xCC003024 = 0;  //reboot
-			  }
+				SYS_ResetSystem(SYS_HOTRESET, 0, 0);
 #else
 				if(*(volatile unsigned int*)0x80001804 == 0x53545542 &&
 					*(volatile unsigned int*)0x80001808 == 0x48415858)
