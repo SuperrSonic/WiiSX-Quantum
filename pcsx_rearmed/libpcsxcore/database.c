@@ -128,7 +128,7 @@ cycle_multiplier_overrides[] =
 	{ 300, { "SLUS00754", "SLES01389" } },
 	
 	/* Spider-Man is slow on GC */
-	{ 300, { "SLUS00875", "SLES02886" } },
+	{ 220, { "SLUS00875", "SLES02886" } },
 #endif
 };
 
