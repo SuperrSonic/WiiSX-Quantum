@@ -122,6 +122,14 @@ cycle_multiplier_overrides[] =
 	
 	/* PRTF - just speed increase, todo: look up PAL and actually test this */
 	{ 200, { "SLUS01351", "SLUS00562" } },
+	
+#ifdef HW_DOL
+	/* Bust-A-Move 4 is slow on GC */
+	{ 300, { "SLUS00754", "SLES01389" } },
+	
+	/* Spider-Man is slow on GC */
+	{ 300, { "SLUS00875", "SLES02886" } },
+#endif
 };
 
 static const struct
